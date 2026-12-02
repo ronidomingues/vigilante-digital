@@ -100,7 +100,7 @@ pasta. Os PDFs são gerados por [`latex/md2tex.py`](latex/) no estilo do jogo; o
 | [Diagrama de Classes](uml/02-diagrama-de-classes.md) | 14 classes · ⭐ **classe associativa** · 5 padrões de projeto |
 | [Diagramas de Sequência](uml/03-diagramas-de-sequencia.md) | 4 cenários críticos, com caminhos de exceção |
 | [Diagrama de Atividades](uml/04-diagrama-de-atividades.md) | Fluxo completo + raias |
-| [Máquina de Estados](uml/05-maquina-de-estados.md) | 13 estados · 31 transições · **verificação formal** (o jogo implementa 9; ver a conformidade) |
+| [Máquina de Estados](uml/05-maquina-de-estados.md) | 9 estados · 29 transições · **verificação formal** (v1.1, a máquina do jogo implementado) |
 | [Componentes e Implantação](uml/06-componentes-e-implantacao.md) | **5 regras de arquitetura verificáveis por `grep`** · estrutura implementada (§5) |
 
 ### 🗄️ Modelagem de Dados — [`dados/`](dados/)
@@ -137,7 +137,7 @@ pasta. Os PDFs são gerados por [`latex/md2tex.py`](latex/) no estilo do jogo; o
 | [Termo de Encerramento](encerramento/01-termo-de-encerramento.md) | Verificação por evidência · **aceite externo obrigatório** |
 | [**Lições Aprendidas**](encerramento/02-licoes-aprendidas.md) | 15 lições com causa-raiz e recomendação acionável |
 | [Relatório Final UNISUAM](encerramento/03-relatorio-final-UNISUAM.md) | Guia · tabela de conformidade · roteiro da apresentação |
-| [**Conformidade do Jogo**](encerramento/04-conformidade-do-jogo.md) | O jogo × cada RF, RNF, RN, classe, estado e caso de teste · divergências classificadas · **1 defeito** |
+| [**Conformidade do Jogo**](encerramento/04-conformidade-do-jogo.md) | O jogo × cada RF, RNF, RN, classe, estado e caso de teste · divergências classificadas e resolvidas · 1 defeito, corrigido |
 
 ### 📝 Relatório entregue — [`relatorio/`](relatorio/)
 | Documento | Conteúdo |
@@ -228,7 +228,7 @@ Proposta UNISUAM (.docx)
 | | |
 |---|---|
 | Documentos | **53** (52 + este índice) |
-| Testes automatizados | 22 de regras + 46 verificações de ponta a ponta — todos passam |
+| Testes automatizados | 26 de regras + 49 verificações de ponta a ponta — todos passam |
 | Decisões formais registradas | 21 |
 | Solicitações de mudança processadas | 11 |
 | Requisitos (RF + RNF) | 92 — **zero órfãos** |
@@ -236,7 +236,7 @@ Proposta UNISUAM (.docx)
 | Diagramas UML | 6 tipos |
 | Tabelas no modelo de dados | 6 (3FN) · 24 constraints |
 | Regras de negócio | 24 |
-| Casos de teste | 47 planejados — 26 automatizados, 11 parciais, 10 manuais ou pendentes |
+| Casos de teste | 47 planejados — 27 automatizados, 10 parciais, 10 manuais ou pendentes |
 | Riscos gerenciados | 20 |
 | Lições aprendidas | 15 |
 | **Defeitos encontrados no papel** | **8** |

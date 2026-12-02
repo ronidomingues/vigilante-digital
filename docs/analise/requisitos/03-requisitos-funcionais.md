@@ -152,7 +152,7 @@ e **não é estilo**: é o que torna o requisito contratualmente interpretável.
 | **RF-41** | O ranking DEVE persistir após o fechamento e a reabertura do navegador. | 🔴 MUST | CA-10 | Fechar e reabrir |
 | **RF-42** | O sistema DEVE contabilizar **acertos e erros por sinal de alerta** (S1 a S5) para cada jogador. | 🔴 MUST | DEC-18 (E03/T3) | Jogar e inspecionar dados |
 | **RF-43** | O sistema DEVE exibir uma **tela de diagnóstico** indicando em quais sinais o jogador acerta mais e em quais erra mais. | 🟠 SHOULD | DEC-18b · Antônio (req. 12) | Jogar e acessar o diagnóstico |
-| **RF-44** | O sistema DEVE continuar funcionando (sem ranking) caso o `localStorage` esteja indisponível. | 🔴 MUST | R-17 | Testar em janela anônima |
+| **RF-44** | O sistema DEVE continuar funcionando caso o `localStorage` esteja indisponível, guardando os dados só na memória até fechar a página e avisando o jogador. | 🔴 MUST | R-17 | Testar em janela anônima |
 
 ### 🔒 Grupo H — Privacidade e Controle de Dados
 

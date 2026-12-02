@@ -68,7 +68,7 @@
 | Campo | Tipo | Obrig. | Chave | Domínio | Descrição | Exemplo |
 |---|---|---|---|---|---|---|
 | `codigo` | TEXT | ✅ | 🔑 PK | `S1`..`S5` | Identificador do sinal. Chave natural imutável | `S1` |
-| `nome` | TEXT | ✅ | 🔑 UK | — | Nome curto em linguagem cotidiana (RNF-08) | `Pressa demais` |
+| `nome` | TEXT | ✅ | 🔑 UK | — | Nome curto em linguagem cotidiana (RNF-08) | `Urgência artificial` |
 | `explicacao` | TEXT | ✅ | | 20–300 caracteres | ⭐ **Texto do cartão educativo (RF-26)**. Limite superior existe para caber em fonte ≥24px numa tela de 320px | `Mensagens que dizem que algo vai acontecer AGORA…` |
 | `exemplo` | TEXT | ✅ | | — | Exemplo típico, usado no tutorial (RF-08) | `SUA CONTA SERA BLOQUEADA EM 2 HORAS!` |
 
@@ -116,7 +116,7 @@
 
 | Campo | Fórmula | Uso |
 |---|---|---|
-| `taxa_acerto` | `acertos ÷ (acertos + erros)` | RF-43 — ordena o diagnóstico do pior para o melhor sinal |
+| `taxa_acerto` | `acertos ÷ (acertos + erros)` | RF-43 — ordena o diagnóstico: primeiro os sinais que a pessoa reconhece bem, o pior por último (wireframe 5) |
 
 ---
 

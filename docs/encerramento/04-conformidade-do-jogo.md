@@ -4,7 +4,7 @@
 |---|---|
 | **Produto** | Vigilante Digital |
 | **Projeto** | GWM-2026.2 |
-| **Versão** | 1.0 |
+| **Versão** | 1.1 |
 | **Data** | 02/12/2026 |
 | **Base verificada** | Jogo no commit `cd0e196` (`main`) contra os documentos de `docs/` |
 | **Método** | Leitura do código item a item, `node --test testes/` (22 de 22), `node testes/navegador.js` (46 de 46, Chromium, `file://`) e `python3 ferramentas/validar_conteudo.py` (OK) |
@@ -20,7 +20,62 @@ Testes: `R` = `testes/regras.test.js` (22 testes), `N` = `testes/navegador.js` (
 
 ---
 
-## Resumo com contagens
+## Situação depois das correções (v1.1, 02/12/2026)
+
+Depois do levantamento (v1.0, nas seções 1 a 8), o Ronivaldo decidiu: **o jogo segue o
+documento**; nos cinco pontos em que os próprios documentos discordavam entre si, e nos dois
+em que seguir o documento pioraria o jogo (B-6 e B-12), **o documento segue o jogo**. A
+aprovação do TAP, do escopo e da EAP foi registrada: o autor é também o patrocinador.
+
+| Seção | Itens | Atende | Parcial | Não atende | NV |
+|---|---|---|---|---|---|
+| Requisitos funcionais | 53 | 53 | 0 | 0 | 0 |
+| Requisitos não funcionais | 39 | 32 | 0 | 1 (RNF-35) | 6 |
+| Regras de negócio | 24 | 24 | 0 | 0 | 0 |
+| Tabelas de decisão | 3 | 3 | 0 | 0 | 0 |
+| Máquina de estados (v1.1, 9 estados) | 9 | 9 | 0 | 0 | 0 |
+| Modelagem de dados | 14 | 14 | 0 | 0 | 0 |
+| Guia de estilo, marca e wireframes | 23 | 21 | 2 | 0 | 0 |
+| Diagrama de classes (classes, enums, tipos) | 25 | 16 | 9 | 0 | 0 |
+| Plano de testes (47 casos) | 47 | 27 automatizados | 10 parciais | 10 sem automação | — |
+
+Testes depois das correções: `node --test testes/` 26 de 26 e `node testes/navegador.js` 49 de 49.
+
+| Item | Resolução |
+|---|---|
+| **C-1** (defeito: tempo zerando junto com um golpe travava a partida) | **Corrigido** em `Partida.atualizar`: com golpe no mesmo passo, o cartão vem primeiro e a vitória sai no passo seguinte. Teste novo em `testes/regras.test.js`; guarda nova na transição T25 da máquina de estados |
+| B-1 Fases | Jogo → DDL: 2200/1900/1600 ms, golpes 40/50/60%, ambientes do DDL |
+| B-2 Nomes dos sinais | Doc → jogo: DDL (seed gerado de `sinaisDeAlerta.js`), Dicionário, wireframes e plano de testes usam os nomes da Visão |
+| B-3 Estados | Doc → jogo: máquina de estados v1.1 com os 9 estados e 29 transições |
+| B-4 "Link" | Doc → jogo: RN-18 aceita "link" qualificado ("Link estranho ou encurtado") |
+| B-5 Fonte do cartão no celular | Doc → jogo: RNF-04 com 24 px no computador e 22 px até 480 px |
+| B-6 Sem localStorage | Doc → jogo: RN-24, RF-44, RNF-36 e o caso de uso descrevem os dados na memória e o aviso fixo |
+| B-7 Apagar meus dados | Jogo → doc: `Repositorio.apagarJogador` apaga só o jogador ativo, em cascata; botão na escolha de fase |
+| B-8 TD-01 A4 | Doc → jogo: ação retirada da TD-01 (o acerto por sinal é o golpe evitado, como no Dicionário) |
+| B-9 Mensagens do apelido | Jogo → doc: textos do catálogo; unicidade exata, como `UNIQUE(apelido)` |
+| B-10 Trocar de perfil | Jogo → doc: "Trocar de jogador" também no menu de pausa (RF-04) |
+| B-11 Rótulos | Jogo → doc: "Pular tutorial" e "Ver o tutorial de novo" |
+| B-12 Cartão em HTML | Doc → jogo: o diagrama de classes põe o cartão no `Jogo` (HTML, acessível) |
+| B-13 Classes com mais de 200 linhas | Jogo → doc: `Jogo` e `Interface` divididos; nenhum arquivo de `js/` passa de 200 linhas |
+| B-14 Um commit por pacote da EAP | Não se aplica mais (histórico já feito). Fica como desvio aceito; RNF-35 segue "não atende" |
+| B-15 Ouvinte fora do InputManager | Jogo → doc: `InputManager.aoPrimeiroGesto` (AR-01, RNF-33) |
+| B-16 Estados dos botões e sprites | Jogo → doc: hover escurece 10%, pressionado 20%, desabilitado 50% + cadeado; golpe de canto reto; avatar com 8 cores |
+| B-17 Dados | Jogo → doc: ids `m-fN-NNN`, `vd_esquema` de outra versão reinicia os dados, partida de jogador inexistente não é gravada |
+| B-18 Ordem do diagnóstico | Jogo → doc: primeiro o que a pessoa reconhece bem, o ponto fraco por último |
+| B-19 Validações manuais | Seguem pendentes: Firefox, Edge, zoom de 200%, FPS, tempo de carga, teste com usuário 50+ |
+| C-2 Numeração de RNF no código | Corrigida nos comentários e nos rótulos dos testes |
+| C-3 Lista de jargão | `validar_conteudo.py` verifica também url, download e spam |
+| C-4 Integridade de dados | Ver B-7 e B-17 |
+| AR-05 | O comentário que citava `fetch` foi reescrito; o `grep` do documento de componentes não acha nada |
+
+Os parciais que restam no diagrama de classes são diferenças de assinatura (parâmetros e
+métodos extras), listadas na §4a; no guia de estilo, o campo de apelido mais alto que o
+previsto e o uso do símbolo, e não do logo horizontal, na tela inicial. As seções abaixo são
+o **levantamento inicial (v1.0)** e ficam como registro.
+
+---
+
+## Resumo com contagens (levantamento inicial, v1.0)
 
 | Seção | Itens | Atende | Parcial | Não atende | NV |
 |---|---|---|---|---|---|
@@ -175,7 +230,7 @@ RF sem nenhum teste automatizado em `testes/`: RF-10, 12, 47, 49, 50, 51, 52 (RF
 | RN-16 | Cartão obrigatório, <= 300 ms, não desativável | Atende | `Jogo.abrirCartao`; fechamento só depois de 600 ms | N |
 | RN-17 | Sem punição agressiva | Atende | N (texto); cartão com borda tracejada vermelha, sem tela vermelha | Som suave: NV (não audível aqui) |
 | RN-18 | Sem jargão | Parcial | ver RNF-08 | "Link estranho ou encurtado" |
-| RN-19 | Sem linguagem condescendente | Atende | busca por "basta", "é só", "é fácil", "simples!" | "perguntas simples" aparece só dentro da mensagem de golpe F2-G03 |
+| RN-19 | Sem linguagem condescendente | Atende | busca por "basta", "é só", "é fácil", "simples!" | "perguntas simples" aparece só dentro de uma mensagem de golpe da fase 2 |
 | RN-20 | 50 partidas por jogador | Atende | `Repositorio.aplicarRetencao` | R |
 | RN-21 | Top 5 por fase, desempate por data, sem abandonadas | Atende | `Repositorio.obterRanking` | R |
 | RN-22 | Desempenho acumulado, sobrevive à retenção | Atende | `Repositorio.acumularDesempenho` (chave `vd_desempenho` separada) | R |
@@ -451,4 +506,4 @@ Cada linha pede uma decisão: ajustar o documento ao jogo ou o jogo ao documento
 - `Repositorio.salvarPartida` não confere se o jogador existe; `vd_esquema` não dispara migração; não há `apagarJogador`. (Ver B-7 e B-17.)
 
 ---
-*Relatório de conformidade · v1.0 · 02/12/2026*
+*Relatório de conformidade · v1.1 · 02/12/2026*

@@ -325,9 +325,9 @@ execução, haveria um problema de foco.
 
 | Componente | Documento | Status |
 |---|---|---|
-| Declaração de Escopo | `04-declaracao-de-escopo.md` v1.0 | ⏳ Aprovação |
-| EAP | `05-EAP-estrutura-analitica-do-projeto.md` v1.0 | ⏳ Aprovação |
-| Dicionário da EAP | `06-dicionario-da-EAP.md` v1.0 | ⏳ Elaboração |
+| Declaração de Escopo | `04-declaracao-de-escopo.md` v1.0 | ✅ Aprovada em 08/09/2026 |
+| EAP | `05-EAP-estrutura-analitica-do-projeto.md` v1.0 | ✅ Aprovada em 08/09/2026 |
+| Dicionário da EAP | `06-dicionario-da-EAP.md` v1.0 | ✅ Elaborado |
 
 ---
 
@@ -335,8 +335,10 @@ execução, haveria um problema de foco.
 
 | Papel | Nome | Assinatura | Data |
 |---|---|---|---|
-| Gerente do Projeto | Ronivaldo D. de Andrade | ☐ Elaborado | ___/___/2026 |
-| Patrocinador | Ronivaldo D. de Andrade | ☐ Aprovado | ___/___/2026 |
+| Gerente do Projeto | Ronivaldo D. de Andrade | ☑ Elaborado | 08/09/2026 |
+| Patrocinador | Ronivaldo D. de Andrade | ☑ Aprovado | 08/09/2026 |
+
+Aprovado pelo próprio autor, que é também o patrocinador: o projeto é de aprendizado em gerenciamento, planejado e aprovado pela mesma pessoa.
 
 ---
 

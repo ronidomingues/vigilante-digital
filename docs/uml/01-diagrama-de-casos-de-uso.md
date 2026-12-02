@@ -333,7 +333,7 @@ flowchart LR
 | ID | Condição | Comportamento |
 |---|---|---|
 | FE-09.1 | `localStorage` cheio | Remove as 10 partidas mais antigas e tenta novamente |
-| FE-09.2 | `localStorage` indisponível | Mantém em memória; avisa uma única vez; **não quebra** *(RF-44)* |
+| FE-09.2 | `localStorage` indisponível | Mantém em memória até fechar a página; mostra um aviso fixo na tela inicial; **não quebra** *(RF-44)* |
 | FE-09.3 | Dados existentes corrompidos | Reinicia a estrutura de dados e registra no console *(RNF-39)* |
 
 ---

@@ -67,7 +67,7 @@ e contraste 2:1, é **100% funcional e 0% útil** para a Marlene. Ela não conse
 | **RNF-01** | Contraste de todo texto contra o fundo | **≥ 4.5:1** | WebAIM Contrast Checker | 🔴 MUST | WCAG 1.4.3 · Marlene |
 | **RNF-02** | Contraste de componentes de interface (bordas, ícones) | **≥ 3:1** | WebAIM | 🔴 MUST | WCAG 1.4.11 |
 | **RNF-03** | Tamanho da fonte do corpo de texto | **≥ 18 px** | DevTools | 🔴 MUST | Marlene (presbiopia) |
-| **RNF-04** | Tamanho da fonte de textos-chave (cartão educativo, instruções) | **≥ 24 px** | DevTools | 🔴 MUST | Marlene |
+| **RNF-04** | Tamanho da fonte de textos-chave (cartão educativo, instruções) | **≥ 24 px** no computador; **≥ 22 px** em telas de até 480 px, como prevê o Guia de Estilo (o piso de 18 px do RNF-03 vale sempre) | DevTools | 🔴 MUST | Marlene |
 | **RNF-05** | Tamanho mínimo de alvos táteis | **≥ 48 × 48 px** | DevTools | 🔴 MUST | WCAG 2.5.5 · Marlene (req. 3) |
 | **RNF-06** | Distinção golpe × legítima sem depender de cor | **ícone + forma + texto**, verificado sob simulação de protanopia, deuteranopia e tritanopia | DevTools → Rendering → Emulate vision deficiencies | 🔴 MUST | WCAG 1.4.1 · Ata E01 §2.5 |
 | **RNF-07** | Legibilidade com zoom do navegador | Legível a **200%** sem perda de conteúdo | Ctrl+ no navegador | 🔴 MUST | WCAG 1.4.4 |
@@ -152,7 +152,7 @@ e contraste 2:1, é **100% funcional e 0% útil** para a Marlene. Ela não conse
 
 | ID | Requisito | Métrica | Verificação | Prior. |
 |---|---|---|---|---|
-| **RNF-36** | Tolerância a `localStorage` indisponível | O jogo funciona (sem ranking) em janela anônima ou com armazenamento bloqueado | Testar em janela anônima | 🔴 MUST |
+| **RNF-36** | Tolerância a `localStorage` indisponível | O jogo funciona em janela anônima ou com armazenamento bloqueado, com os dados (inclusive o ranking) só na memória até fechar a página | Testar em janela anônima | 🔴 MUST |
 | **RNF-37** | Tolerância a falha de áudio | O jogo funciona normalmente se o navegador bloquear o som | Bloquear áudio e jogar | 🔴 MUST |
 | **RNF-38** | Erros no console durante o uso normal | **Zero** | DevTools → Console | 🔴 MUST |
 | **RNF-39** | Recuperação de dados corrompidos | Se o JSON salvo estiver inválido, o sistema reinicia os dados sem travar | Corromper manualmente e recarregar | 🟠 SHOULD |

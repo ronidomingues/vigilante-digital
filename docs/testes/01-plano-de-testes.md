@@ -46,7 +46,7 @@ Essa frase muda o objetivo do teste. Você não testa para se tranquilizar; voc�
 | **Partição de equivalência** | Agrupa entradas que se comportam igual; testa uma de cada grupo | Validação de apelido |
 | **Análise de valor limite** | Testa nas fronteiras, onde os bugs se escondem | Tamanhos 1, 2, 20, 21 |
 | **Tabela de decisão** | Cobre todas as combinações de condições | TD-01, TD-02, TD-03 |
-| **Transição de estados** | Cobre as transições da máquina de estados | 31 transições |
+| **Transição de estados** | Cobre as transições da máquina de estados | 29 transições (máquina v1.1) |
 
 > 🎯 **Análise de valor limite é a técnica com melhor retorno que existe.**
 > Bug quase nunca está no meio da faixa — está na borda. Se a regra é "2 a 20 caracteres",
@@ -58,7 +58,7 @@ Essa frase muda o objetivo do teste. Você não testa para se tranquilizar; voc�
 
 | Aspecto | Definição |
 |---|---|
-| Abordagem | Manual roteirizado para usabilidade e acessibilidade; **automatizado** para as regras (`testes/regras.test.js`, 22 testes, `node --test`) e de ponta a ponta (`testes/navegador.js`, 46 verificações no Chromium, abrindo o jogo por `file://`) |
+| Abordagem | Manual roteirizado para usabilidade e acessibilidade; **automatizado** para as regras (`testes/regras.test.js`, 26 testes, `node --test`) e de ponta a ponta (`testes/navegador.js`, 49 verificações no Chromium, abrindo o jogo por `file://`) |
 | Ambientes | Chrome, Firefox, Edge (desktop) · Chrome Android (mobile) · janela anônima |
 | Larguras | 320px, 480px, 768px, 1920px |
 | Critério de entrada | MVP completo (marco M5) — cumprido: o jogo completo está no repositório desde 02/12/2026 |
@@ -192,7 +192,7 @@ Essa frase muda o objetivo do teste. Você não testa para se tranquilizar; voc�
 | # | Passo | Esperado |
 |---|---|---|
 | 1 | Colidir com golpe de sinal S1 | Jogo pausa em ≤300ms |
-| 2 | Observar o cartão | Exibe: "Esta era falsa" + a mensagem original + **"O sinal era: Pressa demais"** + explicação |
+| 2 | Observar o cartão | Exibe: "Esta era falsa" + a mensagem original + **"O sinal era: Urgência artificial"** + explicação |
 | 3 | Medir a fonte da explicação | **≥24px** (RNF-04) |
 | 4 | Medir o contraste | **≥4.5:1** (RNF-01) |
 | 5 | Fechar com tecla | Cartão fecha, partida retoma |
@@ -345,7 +345,7 @@ Essa frase muda o objetivo do teste. Você não testa para se tranquilizar; voc�
 #### `CT-43` — Execução offline (`file://`) — **Rastreio:** RNF-22, RNF-23
 - Desconectar a internet → abrir `index.html` por duplo clique → **jogo funciona 100%**
 #### `CT-44` — `localStorage` indisponível — **Rastreio:** RF-44 · RNF-36
-- Janela anônima com armazenamento bloqueado → o jogo **funciona** (sem ranking) e avisa uma vez
+- Janela anônima com armazenamento bloqueado → o jogo **funciona**, com os dados só na memória, e mostra o aviso na tela inicial
 #### `CT-45` — Áudio bloqueado — **Rastreio:** RF-51 · RNF-37 · R-16
 #### `CT-46` — Dados corrompidos — **Rastreio:** RNF-39
 - Editar o `localStorage` com JSON inválido → recarregar → o jogo reinicia os dados **sem travar**
@@ -405,17 +405,18 @@ Essa frase muda o objetivo do teste. Você não testa para se tranquilizar; voc�
 
 ## 4. REGISTRO DE EXECUÇÃO
 
-Execução automatizada de 02/12/2026: `node --test testes/` (22 de 22) e `node testes/navegador.js`
-(46 de 46, Chromium sem janela, `file://`). A cobertura de cada um dos 47 casos está no
-[relatório de conformidade](../encerramento/04-conformidade-do-jogo.md) (§7): 26 automatizados,
-11 parcialmente e 10 sem automação.
+Execução automatizada de 02/12/2026: `node --test testes/` (26 de 26) e `node testes/navegador.js`
+(49 de 49, Chromium sem janela, `file://`). A cobertura de cada um dos 47 casos está no
+[relatório de conformidade](../encerramento/04-conformidade-do-jogo.md) (§7 e situação v1.1): 27 automatizados,
+10 parcialmente e 10 sem automação.
 
 | CT | Descrição | Data | Ambiente | Resultado | Severidade | Evidência |
 |---|---|---|---|---|---|---|
-| CT-01 | Validação do apelido | 02/12/2026 | Node | ☑ Aprovado (parcial: os limites 2 e 20 aceitos não são testados) | — | `testes/regras.test.js` |
+| CT-01 | Validação do apelido | 02/12/2026 | Node | ☑ Aprovado (inclui os limites 2 e 20 aceitos e as mensagens do catálogo) | — | `testes/regras.test.js` |
 | CT-15 | Cartão educativo | 02/12/2026 | Chromium | ☑ Aprovado (um dos 5 sinais verificado) | — | `testes/navegador.js` |
 | CT-17 | Cartão na última vida | 02/12/2026 | Node e Chromium | ☑ Aprovado | — | `testes/regras.test.js`, `testes/navegador.js` |
 | CT-20 | Duração e cronômetro | 02/12/2026 | revisão de código | ❌ Reprovado no caso-limite: tempo zerando no mesmo quadro de uma colisão com golpe trava a partida | 🟠 Grave | Relatório de conformidade, C-1 |
+| CT-20 | Duração e cronômetro (reteste) | 02/12/2026 | Node | ☑ Aprovado: defeito C-1 corrigido | — | `testes/regras.test.js` (golpe e fim do tempo no mesmo passo) |
 | CT-36 | Daltonismo | — | — | ☐ Não executado | | |
 | CT-43 | Execução offline | 02/12/2026 | Chromium, `file://` | ☑ Aprovado | — | `testes/navegador.js` |
 | CT-47 | **Usuário real 50+** | — | — | ☐ Não executado (sem sessão com o público) | | |

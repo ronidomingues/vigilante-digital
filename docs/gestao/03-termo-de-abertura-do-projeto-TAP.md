@@ -10,7 +10,7 @@
 | **Data de emissão** | 08/09/2026 |
 | **Elaborado por** | 🎩 `[PM]` Gerente do Projeto |
 | **Autorizado por** | ST-01 — Ronivaldo D. de Andrade (Patrocinador) |
-| **Status** | ⏳ Aguardando assinatura do Patrocinador |
+| **Status** | ✅ Assinado pelo Patrocinador em 08/09/2026 |
 | **Classificação** | Documento controlado — alterações apenas via Controle Integrado de Mudanças |
 
 ---
@@ -455,8 +455,10 @@ O projeto será considerado **concluído e aceito** quando:
 
 | Papel | Nome | Assinatura | Data |
 |---|---|---|---|
-| **Patrocinador / Cliente** | Ronivaldo D. de Andrade | ☐ **AUTORIZO** ☐ Reprovo | ___/___/2026 |
-| **Gerente do Projeto** | Ronivaldo D. de Andrade | ☐ Aceito a designação | ___/___/2026 |
+| **Patrocinador / Cliente** | Ronivaldo D. de Andrade | ☑ **AUTORIZO** ☐ Reprovo | 08/09/2026 |
+| **Gerente do Projeto** | Ronivaldo D. de Andrade | ☑ Aceito a designação | 08/09/2026 |
+
+Aprovado pelo próprio autor, que é também o patrocinador: o projeto é de aprendizado em gerenciamento, planejado e aprovado pela mesma pessoa.
 | **Ciente — Orientação** | *(a definir — PEN-01)* | ☐ Ciente | ___/___/2026 |
 
 > ⚖️ **A assinatura do TAP é o instante em que o projeto nasce.** A partir dela, todo pedido
