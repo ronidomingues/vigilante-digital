@@ -151,6 +151,7 @@ pasta. Os PDFs são gerados por [`latex/md2tex.py`](latex/) no estilo do jogo; o
 | [Manual de uso](jogo/manual.md) ([PDF](jogo/manual.pdf)) | Como jogar, passo a passo |
 | [Explicação do código](jogo/codigo.md) | O código parte por parte |
 | [Vídeo de demonstração](jogo/demonstracao.mp4) | Uma partida completa da fase 1 |
+| [Publicação](publicacao/README.md) ([manual](publicacao/manual.md)) | Como o jogo chega a https://andradasdev.github.io/vg-digital/ |
 
 ---
 
