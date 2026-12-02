@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vigilante Digital — aprenda a reconhecer golpes na internet</title>
+  <meta name="description" content="Jogo gratuito que ensina a reconhecer golpes digitais. Funciona sem internet e sem cadastro.">
+  <link rel="icon" href="assets/marca/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/jogo.css">
+</head>
+<body>
+  <a class="pular-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <p id="aviso-armazenamento" class="aviso-faixa" hidden>
+    Este navegador não deixa o jogo guardar dados. Você pode jogar normalmente,
+    mas o placar e o seu desempenho somem quando fechar a página.
+  </p>
+
+  <main id="conteudo">
+
+    <!-- ============================================================ TELA 1 — PERFIL -->
+    <section id="tela-perfil" class="tela" aria-labelledby="titulo-perfil">
+      <header class="cabecalho-marca">
+        <img src="assets/marca/simbolo.svg" alt="" class="simbolo" width="72" height="72">
+        <div>
+          <h1 id="titulo-perfil" class="titulo-jogo">Vigilante Digital</h1>
+          <p class="subtitulo">Aprenda a reconhecer golpes na internet</p>
+        </div>
+      </header>
+
+      <div class="painel">
+        <div id="bloco-perfis" hidden>
+          <h2 class="rotulo">Quem vai jogar?</h2>
+          <ul id="lista-perfis" class="lista-perfis"></ul>
+          <p class="separador"><span>ou</span></p>
+        </div>
+
+        <form id="form-apelido" novalidate>
+          <label for="campo-apelido" class="rotulo">Escreva um apelido novo:</label>
+          <input id="campo-apelido" name="apelido" type="text" maxlength="20"
+                 autocomplete="off" autocapitalize="words" spellcheck="false"
+                 aria-describedby="erro-apelido dica-apelido">
+          <p id="dica-apelido" class="dica">De 2 a 20 letras. Não use seu nome completo.</p>
+          <p id="erro-apelido" class="erro" role="alert" aria-live="assertive"></p>
+          <button type="submit" class="botao primario">Começar</button>
+        </form>
+      </div>
+
+      <p class="aviso-privacidade">
+        Seus dados ficam só neste aparelho. Nada é enviado pela internet.
+      </p>
+
+      <nav class="acoes-secundarias" aria-label="Outras opções">
+        <button type="button" class="botao secundario" data-acao="ranking">Ver ranking</button>
+        <button type="button" class="botao secundario" data-acao="apagar">Apagar meus dados</button>
+      </nav>
+    </section>
+
+    <!-- ============================================================ TELA 6 — ESCOLHA DE FASE -->
+    <section id="tela-fases" class="tela" aria-labelledby="titulo-fases" hidden>
+      <h2 id="titulo-fases" class="titulo-tela">Olá, <span id="apelido-ativo"></span>!</h2>
+      <p class="subtitulo">Escolha onde você quer treinar:</p>
+
+      <ul id="lista-fases" class="lista-fases"></ul>
+
+      <nav class="acoes-secundarias" aria-label="Opções do perfil">
+        <button type="button" class="botao secundario" data-acao="desempenho">Meu desempenho</button>
+        <button type="button" class="botao secundario" data-acao="ranking">Ver ranking</button>
+        <button type="button" class="botao secundario" data-acao="tutorial">Ver as instruções de novo</button>
+        <button type="button" class="botao secundario" data-acao="som" aria-pressed="false">Som: ligado</button>
+        <button type="button" class="botao secundario" data-acao="trocar">Trocar de jogador</button>
+      </nav>
+    </section>
+
+    <!-- ============================================================ TELA 2 — TUTORIAL -->
+    <section id="tela-tutorial" class="tela" aria-labelledby="titulo-tutorial" hidden>
+      <div class="barra-tutorial">
+        <p id="passo-tutorial" class="passo">Passo 1 de 6</p>
+        <button type="button" class="botao secundario" data-acao="pular-tutorial">Pular instruções</button>
+      </div>
+      <ol class="bolinhas" aria-hidden="true" id="bolinhas-tutorial"></ol>
+
+      <h2 id="titulo-tutorial" class="titulo-tela" tabindex="-1"></h2>
+
+      <div id="tutorial-pratica">
+        <div class="moldura-canvas moldura-pratica">
+          <canvas id="canvas-tutorial" aria-label="Área de treino com o seu boneco"></canvas>
+        </div>
+        <p class="instrucao" id="instrucao-pratica">
+          Use as setas do teclado (ou as teclas W, A, S, D) para andar.
+          No celular, toque nas setas da tela. Experimente agora.
+        </p>
+        <div class="dpad" id="dpad-tutorial" aria-label="Setas na tela"></div>
+      </div>
+
+      <div id="tutorial-sinal" hidden>
+        <div class="cartao-sinal">
+          <span class="icone-sinal" id="icone-sinal-tutorial" aria-hidden="true"></span>
+          <p class="explicacao" id="explicacao-tutorial"></p>
+          <p class="exemplo">Exemplo: <q id="exemplo-tutorial"></q></p>
+        </div>
+      </div>
+
+      <div class="acoes">
+        <button type="button" class="botao primario" data-acao="proximo-passo" id="botao-proximo">Próximo</button>
+      </div>
+    </section>
+
+    <!-- ============================================================ TELA 3 — JOGO -->
+    <section id="tela-jogo" class="tela tela-jogo" aria-labelledby="nome-fase" hidden>
+      <header class="hud" aria-label="Situação da partida">
+        <h2 id="nome-fase" class="hud-fase"></h2>
+        <p class="hud-item">
+          <span class="icone-hud icone-vida" aria-hidden="true"></span>
+          <span id="hud-vidas" aria-label="Vidas">3</span>
+        </p>
+        <p class="hud-item">
+          <span class="icone-hud icone-tempo" aria-hidden="true"></span>
+          <span id="hud-tempo" aria-label="Tempo restante">1:30</span>
+        </p>
+        <p class="hud-item">
+          <span class="icone-hud icone-ponto" aria-hidden="true"></span>
+          <span id="hud-pontos" aria-label="Pontos">0</span>
+        </p>
+        <div class="hud-botoes">
+          <button type="button" class="botao pequeno" data-acao="som" aria-pressed="false">Som: ligado</button>
+          <button type="button" class="botao pequeno" data-acao="pausar">Pausar</button>
+        </div>
+      </header>
+
+      <p class="legenda-jogo">
+        Encoste nas mensagens com <strong class="txt-legitima">✓ borda inteira</strong> e
+        fuja das que têm <strong class="txt-golpe">! borda tracejada</strong>.
+      </p>
+
+      <div class="moldura-canvas moldura-jogo">
+        <canvas id="canvas-jogo" aria-label="Área do jogo"></canvas>
+      </div>
+
+      <div class="dpad" id="dpad-jogo" aria-label="Setas na tela"></div>
+
+      <p id="anuncio" class="sr-only" aria-live="polite"></p>
+    </section>
+
+    <!-- ============================================================ TELA 5 — FIM -->
+    <section id="tela-fim" class="tela" aria-labelledby="titulo-fim" hidden>
+      <h2 id="titulo-fim" class="titulo-tela" tabindex="-1"></h2>
+      <p id="frase-fim" class="subtitulo"></p>
+
+      <div class="painel resumo">
+        <p class="destaque">Sua pontuação: <strong id="fim-pontos">0</strong> pontos</p>
+        <p>Mensagens boas coletadas: <strong id="fim-acertos">0</strong></p>
+        <p>Golpes em que você encostou: <strong id="fim-erros">0</strong></p>
+      </div>
+
+      <div class="painel">
+        <h3 class="rotulo">Como você está indo</h3>
+        <div id="fim-diagnostico"></div>
+      </div>
+
+      <div class="painel">
+        <h3 class="rotulo">Melhores pontuações — <span id="fim-nome-fase"></span></h3>
+        <ol id="fim-ranking" class="ranking"></ol>
+      </div>
+
+      <div class="acoes">
+        <button type="button" class="botao primario" data-acao="jogar-de-novo">Jogar de novo</button>
+        <button type="button" class="botao secundario" data-acao="escolher-fase">Escolher outra fase</button>
+      </div>
+    </section>
+
+    <!-- ============================================================ RANKING -->
+    <section id="tela-ranking" class="tela" aria-labelledby="titulo-ranking" hidden>
+      <h2 id="titulo-ranking" class="titulo-tela" tabindex="-1">Melhores pontuações</h2>
+      <p class="subtitulo">As 5 maiores pontuações de cada fase neste aparelho.</p>
+      <div id="ranking-fases" class="grade-ranking"></div>
+      <div class="acoes">
+        <button type="button" class="botao primario" data-acao="voltar">Voltar</button>
+      </div>
+    </section>
+
+    <!-- ============================================================ DESEMPENHO -->
+    <section id="tela-desempenho" class="tela" aria-labelledby="titulo-desempenho" hidden>
+      <h2 id="titulo-desempenho" class="titulo-tela" tabindex="-1">Meu desempenho</h2>
+      <p class="subtitulo" id="resumo-desempenho"></p>
+      <div class="painel">
+        <div id="desempenho-diagnostico"></div>
+      </div>
+      <div class="acoes">
+        <button type="button" class="botao primario" data-acao="voltar">Voltar</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================ TELA 4 — CARTÃO EDUCATIVO -->
+  <div id="cartao" class="sobreposicao" hidden>
+    <div class="dialogo cartao" role="dialog" aria-modal="true" aria-labelledby="cartao-titulo" aria-describedby="cartao-explicacao">
+      <p class="cartao-selo" aria-hidden="true">!</p>
+      <h2 id="cartao-titulo" class="titulo-tela">Esta era falsa</h2>
+      <p class="rotulo-pequeno">A mensagem era:</p>
+      <blockquote class="cartao-mensagem">
+        <p class="cartao-remetente" id="cartao-remetente"></p>
+        <p id="cartao-texto"></p>
+      </blockquote>
+      <p class="cartao-sinal-nome">
+        <span class="icone-sinal" id="cartao-icone" aria-hidden="true"></span>
+        <span>O sinal era: <strong id="cartao-sinal"></strong></span>
+      </p>
+      <p class="explicacao" id="cartao-explicacao"></p>
+      <p id="cartao-vidas" class="dica"></p>
+      <button type="button" class="botao primario" id="cartao-entendi">Entendi</button>
+      <p class="dica">Ou aperte qualquer tecla.</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ PAUSA -->
+  <div id="pausa" class="sobreposicao" hidden>
+    <div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="pausa-titulo">
+      <h2 id="pausa-titulo" class="titulo-tela">Jogo pausado</h2>
+      <p>Pode descansar. O tempo está parado.</p>
+      <div class="acoes">
+        <button type="button" class="botao primario" data-acao="continuar">Continuar</button>
+        <button type="button" class="botao secundario" data-acao="sair-partida">Sair da partida</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ CONFIRMAR APAGAR -->
+  <div id="confirmar-apagar" class="sobreposicao" hidden>
+    <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="apagar-titulo" aria-describedby="apagar-texto">
+      <h2 id="apagar-titulo" class="titulo-tela">Apagar todos os dados?</h2>
+      <p id="apagar-texto">Isto apaga os apelidos, as pontuações e o desempenho guardados
+        neste aparelho. Não dá para desfazer.</p>
+      <div class="acoes">
+        <button type="button" class="botao perigo" data-acao="confirmar-apagar">Sim, apagar tudo</button>
+        <button type="button" class="botao secundario" data-acao="cancelar-apagar">Não, voltar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ordem importa: dados -> nucleo -> modelo -> grafico -> entrada -> servicos -> interface -> jogo.
+       Scripts classicos (e nao modulos ES) porque modulos nao carregam em file:// (RNF-22). -->
+  <script src="js/dominio/sinaisDeAlerta.js"></script>
+  <script src="js/dominio/fases.js"></script>
+  <script src="js/dominio/bancoDeMensagens.js"></script>
+  <script src="js/nucleo/constantes.js"></script>
+  <script src="js/nucleo/Vetor2D.js"></script>
+  <script src="js/nucleo/Retangulo.js"></script>
+  <script src="js/nucleo/DetectorColisao.js"></script>
+  <script src="js/modelo/Jogador.js"></script>
+  <script src="js/modelo/SinalDeAlerta.js"></script>
+  <script src="js/modelo/Mensagem.js"></script>
+  <script src="js/modelo/Fase.js"></script>
+  <script src="js/modelo/DesempenhoPorSinal.js"></script>
+  <script src="js/modelo/Partida.js"></script>
+  <script src="js/grafico/Sprite.js"></script>
+  <script src="js/grafico/Avatar.js"></script>
+  <script src="js/grafico/Cenario.js"></script>
+  <script src="js/entrada/InputManager.js"></script>
+  <script src="js/entrada/TecladoInput.js"></script>
+  <script src="js/entrada/ToqueInput.js"></script>
+  <script src="js/servicos/Repositorio.js"></script>
+  <script src="js/servicos/GerenciadorAudio.js"></script>
+  <script src="js/interface/CartaoEducativo.js"></script>
+  <script src="js/interface/Interface.js"></script>
+  <script src="js/Jogo.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+/* Estilo dos manuais em PDF do roniandrade (lido pelo gerar-pdf.py). */
+
+@page {
+  size: A4;
+  margin: 22mm 18mm 20mm 18mm;
+  @top-left { font: 8.5pt "DejaVu Sans", sans-serif; color: #64748b; }
+  @top-right { content: "roniandrade"; font: 8.5pt "DejaVu Sans", sans-serif; color: #94a3b8; }
+  @bottom-center { content: counter(page) " / " counter(pages); font: 8.5pt "DejaVu Sans", sans-serif; color: #64748b; }
+}
+@page :first { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+
+:root { --cor: #0f766e; --cor-clara: #ccfbf1; --tinta: #1e293b; --cinza: #64748b; --borda: #cbd5e1; --fundo: #f8fafc; }
+
+html { font: 10.2pt/1.55 "DejaVu Sans", sans-serif; color: var(--tinta); }
+body { margin: 0; }
+
+/* Capa */
+.capa { height: 297mm; padding: 0 22mm; box-sizing: border-box; position: relative; page-break-after: always;
+        background: linear-gradient(160deg, #0b1220 0%, #134e4a 100%); color: #f1f5f9; }
+.capa .faixa { position: absolute; left: 22mm; top: 0; width: 14mm; height: 70mm; background: #f59e0b; }
+.capa .rotulo { padding-top: 95mm; margin: 0; font-size: 11pt; letter-spacing: .25em; text-transform: uppercase; color: #5eead4; }
+.capa .titulo { font-size: 30pt; line-height: 1.15; margin: 6mm 0 8mm; color: #fff; border: none; }
+.capa .subtitulo { font-size: 12.5pt; line-height: 1.5; color: #cbd5e1; max-width: 150mm; }
+.capa .rodape-capa { position: absolute; bottom: 18mm; left: 22mm; right: 22mm; font-size: 8.5pt; color: #94a3b8; }
+.capa code { background: none; color: #94a3b8; padding: 0; }
+
+/* Sumário */
+.sumario { page-break-after: always; }
+.sumario h2 { margin-top: 0; }
+.sumario ul { list-style: none; padding-left: 0; margin: 0; }
+.sumario ul ul { padding-left: 6mm; }
+.sumario li { margin: 1.2mm 0; }
+.sumario > div > ul > li > a { font-weight: bold; }
+.sumario a { color: var(--tinta); text-decoration: none; }
+.sumario a::after { content: leader(".") target-counter(attr(href), page); color: var(--cinza); }
+
+/* Títulos */
+h1, h2, h3, h4 { color: #0b1220; line-height: 1.25; page-break-after: avoid; }
+main h1 { font-size: 18pt; }
+main h2 { font-size: 15pt; margin: 9mm 0 3mm; padding-bottom: 1.5mm; border-bottom: 2px solid var(--cor); page-break-before: auto; }
+main h3 { font-size: 12pt; margin: 6mm 0 2mm; color: var(--cor); }
+main h4 { font-size: 10.5pt; margin: 4mm 0 1mm; }
+
+p { margin: 0 0 2.6mm; orphans: 3; widows: 3; }
+a { color: var(--cor); }
+strong { color: #0b1220; }
+
+/* Listas */
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin: .8mm 0; }
+
+/* Código */
+code { font: 8.8pt "DejaVu Sans Mono", monospace; background: #eef2f7; padding: .3mm 1.2mm; border-radius: 1mm; }
+pre { background: #0f172a; color: #e2e8f0; padding: 3.5mm 4mm; border-radius: 2mm; margin: 0 0 3.5mm;
+      white-space: pre-wrap; word-wrap: break-word; page-break-inside: avoid; border-left: 3mm solid var(--cor); }
+pre code { background: none; color: inherit; padding: 0; font-size: 8.4pt; line-height: 1.5; }
+
+/* Tabelas */
+table { width: 100%; border-collapse: collapse; margin: 0 0 4mm; font-size: 9pt; page-break-inside: auto; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th { background: var(--cor); color: #fff; text-align: left; padding: 1.8mm 2.2mm; font-weight: bold; }
+td { padding: 1.6mm 2.2mm; border-bottom: 1px solid var(--borda); vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--fundo); }
+td code, th code { font-size: 8.2pt; }
+th code { background: rgba(255, 255, 255, .18); color: #fff; }
+
+/* Citações viram caixas de aviso */
+blockquote { margin: 0 0 3.5mm; padding: 2.5mm 4mm; background: #fffbeb; border-left: 3mm solid #f59e0b; border-radius: 1.5mm; }
+blockquote p:last-child { margin-bottom: 0; }
+
+hr { border: none; border-top: 1px solid var(--borda); margin: 6mm 0; }
+img { max-width: 100%; }
