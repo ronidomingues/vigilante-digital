@@ -1,0 +1,298 @@
+/* ==========================================================================
+   Vigilante Digital - estilo das telas
+   --------------------------------------------------------------------------
+   So usa variaveis de css/tokens.css: nenhuma cor e digitada aqui.
+   Piso de fonte 18px (RNF-03), textos-chave 24px (RNF-04), alvos >= 48px
+   (RNF-05), foco sempre visivel (RNF-11, em tokens.css).
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte-principal);
+  font-size: var(--fonte-corpo);
+  line-height: var(--altura-linha);
+  letter-spacing: var(--espaco-letra);
+}
+
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; padding: 0; border: 0;
+}
+
+.pular-link {
+  position: absolute; left: 8px; top: -100px;
+  background: var(--destaque); color: var(--sobre-cor);
+  padding: 12px 16px; border-radius: var(--raio-borda); z-index: 10;
+}
+.pular-link:focus { top: 8px; }
+
+main { padding: 16px; }
+
+/* ------------------------------------------------------------ telas */
+.tela {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cabecalho-marca { display: flex; align-items: center; gap: 16px; justify-content: center; text-align: left; }
+.simbolo { width: 72px; height: 72px; flex: none; }
+
+.titulo-jogo { font-size: var(--fonte-titulo); line-height: 1.15; margin: 0; }
+.titulo-tela { font-size: var(--fonte-subtitulo); line-height: 1.2; margin: 0; }
+/* Titulos recebem foco por programa (tabindex=-1) para o leitor de tela
+   anunciar a tela nova; nao sao controles, entao nao ganham contorno. */
+[tabindex="-1"]:focus { outline: none; }
+.subtitulo { font-size: var(--fonte-cartao); margin: 0; color: var(--texto-suave); }
+.rotulo { font-size: var(--fonte-cartao); font-weight: 700; margin: 0 0 12px; display: block; }
+.rotulo-pequeno { margin: 0; font-weight: 700; }
+.dica { font-size: var(--fonte-minima); color: var(--texto-suave); margin: 4px 0; }
+.destaque { font-size: var(--fonte-destaque); margin: 0 0 8px; }
+.instrucao { font-size: var(--fonte-destaque); margin: 0; }
+
+.painel {
+  background: #FFFFFF;
+  border: var(--borda-largura) solid var(--borda);
+  border-radius: var(--raio-borda);
+  padding: 20px;
+}
+.painel p { margin: 4px 0; }
+
+.erro { color: var(--golpe); font-weight: 700; min-height: 1.6em; margin: 4px 0 12px; }
+
+/* ------------------------------------------------------------ botoes */
+.botao {
+  font: inherit;
+  font-weight: 700;
+  min-height: var(--alvo-secundario);
+  min-width: var(--alvo-min);
+  padding: 8px 20px;
+  border-radius: var(--raio-borda);
+  border: var(--borda-largura) solid var(--borda);
+  background: #FFFFFF;
+  color: var(--texto);
+  cursor: pointer;
+  transition: background-color var(--transicao-max);
+}
+.botao:hover { background: var(--cenario); }
+.botao.primario {
+  min-height: var(--alvo-primario);
+  background: var(--destaque);
+  border-color: var(--destaque);
+  color: var(--sobre-cor);
+  font-size: var(--fonte-cartao);
+  padding: 8px 32px;
+}
+.botao.primario:hover { filter: brightness(1.15); }
+.botao.perigo { min-height: var(--alvo-primario); background: var(--golpe); border-color: var(--golpe); color: var(--sobre-cor); }
+.botao.pequeno { min-height: var(--alvo-min); padding: 4px 14px; font-size: var(--fonte-minima); }
+.botao[aria-pressed="true"] { background: var(--cenario); }
+
+.acoes, .acoes-secundarias { display: flex; flex-wrap: wrap; gap: var(--espaco-alvos); justify-content: center; }
+
+/* ------------------------------------------------------------ tela 1 */
+input[type="text"] {
+  font: inherit;
+  font-size: var(--fonte-cartao);
+  width: 100%;
+  min-height: var(--alvo-primario);
+  padding: 8px 14px;
+  border: var(--borda-largura) solid var(--borda);
+  border-radius: var(--raio-borda);
+  background: #FFFFFF;
+  color: var(--texto);
+}
+#form-apelido .botao { width: 100%; }
+
+.lista-perfis { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-alvos);
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.lista-perfis .botao { width: 100%; min-height: var(--alvo-primario); font-size: var(--fonte-cartao); }
+
+.separador { display: flex; align-items: center; gap: 12px; color: var(--texto-suave); margin: 20px 0; }
+.separador::before, .separador::after { content: ""; flex: 1; border-top: 2px solid var(--borda); }
+
+.aviso-privacidade {
+  font-size: var(--fonte-minima);
+  border-left: 6px solid var(--legitima);
+  background: #FFFFFF;
+  padding: 12px 16px;
+  margin: 0;
+}
+
+.aviso-faixa {
+  margin: 0; padding: 12px 16px; text-align: center;
+  background: var(--atencao); color: var(--sobre-cor); font-weight: 700;
+}
+
+/* ------------------------------------------------------------ tela 6 */
+.lista-fases { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.botao-fase {
+  width: 100%; height: 100%; text-align: left; display: flex; flex-direction: column; gap: 6px;
+  padding: 16px 20px; min-height: 140px;
+}
+.botao-fase .numero { font-size: var(--fonte-minima); color: var(--texto-suave); }
+.botao-fase .nome { font-size: var(--fonte-destaque); }
+.botao-fase .ambiente { font-weight: 400; color: var(--texto-suave); }
+
+/* ------------------------------------------------------------ tutorial */
+.barra-tutorial { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.passo { margin: 0; font-weight: 700; }
+.bolinhas { list-style: none; display: flex; gap: 8px; margin: 0; padding: 0; }
+.bolinhas li { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--borda); }
+.bolinhas li.feita { background: var(--destaque); border-color: var(--destaque); }
+
+.cartao-sinal {
+  background: #FFFFFF; border: 3px dashed var(--golpe); border-radius: var(--raio-borda);
+  padding: 20px; display: grid; gap: 12px;
+}
+.icone-sinal {
+  display: inline-block; width: 64px; height: 64px; flex: none;
+  background-image: url("../assets/sprites/sinais.png");
+  background-size: 320px 64px;
+  image-rendering: pixelated;
+}
+.explicacao { font-size: var(--fonte-cartao); margin: 0; max-width: var(--largura-texto); }
+.exemplo { margin: 0; font-style: italic; color: var(--texto-suave); }
+
+/* ------------------------------------------------------------ jogo */
+.tela-jogo { max-width: 1200px; gap: 10px; min-height: calc(100vh - 32px); min-height: calc(100dvh - 32px); }
+
+.hud {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px;
+  font-size: var(--fonte-hud); font-weight: 700;
+  background: #FFFFFF; border: var(--borda-largura) solid var(--borda); border-radius: var(--raio-borda);
+  padding: 8px 16px;
+}
+.hud-fase { font-size: var(--fonte-hud); margin: 0; flex: 1 1 auto; }
+.hud-item { display: flex; align-items: center; gap: 6px; margin: 0; }
+.hud-botoes { display: flex; gap: 8px; }
+.icone-hud {
+  width: 32px; height: 32px; display: inline-block;
+  background-image: url("../assets/sprites/hud.png"); background-size: 96px 32px;
+  image-rendering: pixelated;
+}
+.icone-vida  { background-position: 0 0; }
+.icone-tempo { background-position: -32px 0; }
+.icone-ponto { background-position: -64px 0; }
+
+.legenda-jogo { margin: 0; font-size: var(--fonte-minima); }
+.txt-legitima { color: var(--legitima); }
+.txt-golpe { color: var(--golpe); }
+
+.moldura-canvas {
+  position: relative; width: 100%;
+  border: var(--borda-largura) solid var(--borda); border-radius: var(--raio-borda);
+  overflow: hidden; background: var(--cenario);
+  touch-action: none;
+}
+.moldura-jogo { flex: 1 1 auto; min-height: 300px; }
+.moldura-pratica { height: 260px; }
+.moldura-canvas canvas { display: block; width: 100%; height: 100%; }
+
+/* D-pad: aparece em tela de toque ou estreita (RF-13) */
+.dpad { display: none; }
+@media (max-width: 768px), (pointer: coarse) {
+  .dpad {
+    display: grid; justify-content: center; gap: 6px;
+    grid-template-columns: repeat(3, var(--alvo-primario));
+    grid-template-rows: repeat(2, var(--alvo-primario));
+    grid-template-areas: ". cima ." "esq baixo dir";
+    touch-action: none; user-select: none; -webkit-user-select: none;
+  }
+}
+.dpad button {
+  width: var(--alvo-primario); height: var(--alvo-primario);
+  border: var(--borda-largura) solid var(--borda); border-radius: var(--raio-borda);
+  background-color: #FFFFFF;
+  background-image: url("../assets/sprites/dpad.png");
+  background-size: calc(var(--alvo-primario) * 4) var(--alvo-primario);
+  image-rendering: pixelated;
+  touch-action: none; cursor: pointer; padding: 0;
+}
+.dpad button.ativo { background-color: var(--cenario); transform: translateY(2px); }
+.dpad [data-comando="CIMA"]     { grid-area: cima; background-position: 0 0; }
+.dpad [data-comando="BAIXO"]    { grid-area: baixo; background-position: calc(var(--alvo-primario) * -1) 0; }
+.dpad [data-comando="ESQUERDA"] { grid-area: esq; background-position: calc(var(--alvo-primario) * -2) 0; }
+.dpad [data-comando="DIREITA"]  { grid-area: dir; background-position: calc(var(--alvo-primario) * -3) 0; }
+
+/* ------------------------------------------------------------ sobreposicoes */
+.sobreposicao {
+  position: fixed; inset: 0; z-index: 5;
+  background: rgba(26, 26, 26, 0.55);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+  overflow-y: auto;
+}
+.dialogo {
+  background: var(--fundo); color: var(--texto);
+  border: 3px solid var(--borda); border-radius: var(--raio-borda);
+  padding: 24px; max-width: 720px; width: 100%;
+  display: flex; flex-direction: column; gap: 14px;
+  max-height: calc(100vh - 32px); overflow-y: auto;
+}
+.dialogo p { margin: 0; }
+
+.cartao { border-color: var(--golpe); border-style: dashed; border-width: 4px; }
+.cartao-selo {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--golpe); color: var(--sobre-cor);
+  font-size: 2.25rem; font-weight: 700; line-height: 56px; text-align: center;
+}
+.cartao-mensagem {
+  margin: 0; background: #FFFFFF; border: 2px solid var(--borda); border-radius: var(--raio-borda);
+  padding: 12px 16px;
+}
+.cartao-remetente { font-weight: 700; }
+.cartao-sinal-nome { display: flex; align-items: center; gap: 12px; font-size: var(--fonte-destaque); }
+.cartao-sinal-nome strong { color: var(--golpe); }
+#cartao-entendi { align-self: center; min-width: 240px; }
+
+/* ------------------------------------------------------------ fim e diagnostico */
+.resumo { text-align: center; }
+
+.diag-grupo { margin: 0 0 16px; }
+.diag-grupo h4 { font-size: var(--fonte-corpo); margin: 0 0 8px; }
+.diag-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.diag-item { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(100px, 2fr) 4.5em; gap: 12px; align-items: center; }
+.barra { height: 22px; border: 2px solid var(--borda); border-radius: 4px; background: #FFFFFF; overflow: hidden; }
+.barra > span { display: block; height: 100%; background: var(--destaque); }
+.diag-item .pct { font-weight: 700; text-align: right; }
+.diag-vazio { color: var(--texto-suave); }
+
+.ranking { margin: 0; padding-left: 1.6em; display: grid; gap: 4px; }
+.ranking li.voce { font-weight: 700; }
+.ranking li.voce::after { content: " ← você agora"; color: var(--destaque); }
+.grade-ranking { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+/* ------------------------------------------------------------ telas estreitas */
+/* Celular: a tela de jogo ocupa exatamente a altura visivel, para a area
+   de jogo crescer e o D-pad nunca ficar abaixo da dobra. */
+@media (max-width: 768px) {
+  .tela-jogo { height: calc(100vh - 20px); height: calc(100dvh - 20px); min-height: 0; gap: 6px; }
+  .moldura-jogo { flex: 1 1 0; min-height: 200px; }
+  .legenda-jogo { line-height: 1.35; }
+}
+
+@media (max-width: 480px) {
+  main { padding: 10px; }
+  .cabecalho-marca { flex-direction: column; text-align: center; }
+  .painel { padding: 14px; }
+  .hud { gap: 2px 12px; padding: 4px 8px; }
+  .hud-fase { flex-basis: 100%; }
+  .hud-botoes { margin-left: auto; }
+  .hud-botoes .botao { padding: 4px 10px; }
+  .diag-item { grid-template-columns: 1fr 4em; }
+  .diag-item .barra { grid-column: 1 / -1; grid-row: 2; }
+  .moldura-jogo { min-height: 260px; }
+}
