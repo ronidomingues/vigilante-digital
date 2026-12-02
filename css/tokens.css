@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Vigilante Digital - tokens de design
+   ARQUIVO GERADO por ferramentas/gerar_tokens.py a partir de design/tokens.json
+   NAO EDITE A MAO: altere o JSON e rode o gerador.
+
+   Toda razao de contraste nos comentarios abaixo foi CALCULADA, nunca digitada.
+   ========================================================================== */
+
+:root {
+  /* --- cores base --- */
+  --fundo:       #F5F1E8;   /* referencia */
+  --texto:       #1A1A1A;   /* 15,44:1 AAA */
+  --texto-suave: #3D3D3D;   /* 9,64:1 AAA */
+  --borda:       #4A4A4A;   /* 7,86:1 AAA */
+
+  /* --- cores semantica --- */
+  --legitima:    #1B5E20;   /* 6,98:1 AA */
+  --golpe:       #8B1A1A;   /* 8,24:1 AAA */
+  --destaque:    #0D47A1;   /* 7,66:1 AAA */
+  --atencao:     #7A4E00;   /* 6,39:1 AA */
+  --sobre-cor:   #FFFFFF;   /* sobre cor semantica */
+
+  /* --- cores cenario --- */
+  --cenario:     #E8E2D4;   /* 1,15:1 decorativo */
+
+  /* --- cores arte --- */
+  --pele:        #C68642;   /* 2,70:1 arte */
+  --pele-sombra: #8D5A2B;   /* 5,13:1 arte */
+  --cabelo:      #6D6D6D;   /* 4,59:1 arte */
+  --cabelo-luz:  #9E9E9E;   /* 2,38:1 arte */
+  --camisa-luz:  #1565C0;   /* 5,10:1 arte */
+  --calca:       #3D3D3D;   /* 9,64:1 arte */
+
+  /* --- tipografia --- */
+  --fonte-principal: "Atkinson Hyperlegible", Verdana, Tahoma, sans-serif;
+  --fonte-titulo:    2.5rem;  /* 40px - Título do jogo */
+  --fonte-subtitulo: 2rem;  /* 32px - Títulos de tela */
+  --fonte-destaque:  1.75rem;  /* 28px - Nome do sinal no cartão */
+  --fonte-cartao:    1.5rem;  /* 24px - Explicação educativa */
+  --fonte-hud:       1.5rem;  /* 24px - Pontos, vidas, tempo */
+  --fonte-corpo:     1.25rem;  /* 20px - Texto geral */
+  --fonte-minima:    1.125rem;  /* 18px - Aviso de privacidade */
+  --altura-linha:    1.6;
+  --espaco-letra:    0.02em;
+  --largura-texto:   60ch;
+
+  /* --- dimensoes --- */
+  --alvo-min:        48px;  /* Piso de alvo interativo */
+  --alvo-primario:   64px;  /* Botão primário e D-pad */
+  --alvo-secundario: 56px;  /* Botão secundário */
+  --espaco-alvos:    12px;  /* Distância mínima entre alvos */
+  --raio-borda:      8px;  /* Cantos arredondados */
+  --borda-largura:   2px;  /* Espessura de borda */
+  --foco-largura:    3px;  /* Contorno de foco */
+  --foco-offset:     2px;  /* Afastamento do contorno de foco */
+  --transicao-max:   200ms;  /* Duração máxima de transição */
+  --sprite-base:     32px;  /* Tamanho base do sprite */
+  --sprite-escala:   2;  /* Escala de renderização — inteira, nunca fracionada */
+}
+
+/* --- telas estreitas: a escala desce, o piso de 18px nunca --- */
+@media (max-width: 480px) {
+  :root {
+    --fonte-titulo:    2rem;  /* 32px */
+    --fonte-subtitulo: 1.625rem;  /* 26px */
+    --fonte-destaque:  1.5rem;  /* 24px */
+    --fonte-cartao:    1.375rem;  /* 22px */
+    --fonte-hud:       1.25rem;  /* 20px */
+    --fonte-corpo:     1.125rem;  /* 18px */
+    --alvo-primario:   56px;
+    --alvo-secundario: 48px;
+  }
+}
+
+/* --- fonte embutida localmente (RNF-23: zero dependencia externa) --- */
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../assets/fontes/AtkinsonHyperlegible-Regular.woff2") format("woff2");
+  font-weight: 400;  font-style: normal;  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../assets/fontes/AtkinsonHyperlegible-Bold.woff2") format("woff2");
+  font-weight: 700;  font-style: normal;  font-display: swap;
+}
+
+/* --- pixel art nitida (DEC-14) --- */
+canvas, img.sprite {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;  /* reserva para Firefox antigo */
+}
+
+/* --- foco sempre visivel (RNF-11). Nunca use outline: none --- */
+*:focus-visible {
+  outline: var(--foco-largura) solid var(--destaque);
+  outline-offset: var(--foco-offset);
+}
+
+/* --- respeita quem pediu menos movimento --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
