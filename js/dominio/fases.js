@@ -1,7 +1,7 @@
 /* ==========================================================================
    Vigilante Digital - Configuracao das 3 fases
    --------------------------------------------------------------------------
-   Espelha a tabela `fase` de docs/04-modelagem-dados/03-modelo-fisico-e-DDL.md
+   Espelha a tabela `fase` de docs/dados/03-modelo-fisico-e-DDL.md
 
    Fase 1 e MUST (RF-32). Fases 2 e 3 sao SHOULD (RF-31, DEC-15) e sao a
    valvula de escape de escopo do gatilho de M4.

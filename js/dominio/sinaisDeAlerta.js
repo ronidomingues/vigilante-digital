@@ -1,7 +1,7 @@
 /* ==========================================================================
    Vigilante Digital - Sinais de alerta S1 a S5
    --------------------------------------------------------------------------
-   Espelha a tabela `sinal_de_alerta` de docs/04-modelagem-dados/03-modelo-fisico-e-DDL.md
+   Espelha a tabela `sinal_de_alerta` de docs/dados/03-modelo-fisico-e-DDL.md
 
    O campo `explicacao` e O TEXTO DO CARTAO EDUCATIVO (RF-26). Do ponto de vista
    do PROPOSITO do produto, e o conteudo mais importante do projeto inteiro:

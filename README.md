@@ -38,7 +38,9 @@ código](docs/jogo/codigo.md).
 | [`ferramentas/`](ferramentas/) | Os geradores e os validadores, em Python | ✅ |
 | [`css/tokens.css`](css/tokens.css) | Gerado por `gerar_tokens.py` | ❌ gerado |
 | [`assets/`](assets/) | Sprites, áudio e marca — gerados por script | ❌ gerado |
-| [`docs/`](docs/) | Os documentos do projeto, numerados na ordem de leitura | ❌ compilado |
+| [`docs/`](docs/) | Os documentos do projeto por tema (`gestao/`, `analise/`, `uml/`, `dados/`, `regras/`, `aulas/`, `testes/`, `encerramento/`), cada um em Markdown com o PDF ao lado; índice em [`docs/README.md`](docs/README.md) | ✅ o `.md`; o PDF é gerado |
+| [`docs/relatorio/`](docs/relatorio/) | O relatório final de extensão entregue à UNISUAM | ❌ entregue |
+| [`docs/latex/`](docs/latex/) | O gerador dos PDFs da documentação, no estilo do jogo | ✅ |
 | [`docs/jogo/`](docs/jogo/) | Documentação, manual e explicação do código do jogo | ✅ (o `manual.pdf` é gerado) |
 | [`docs/pdf/`](docs/pdf/) | O gerador dos manuais em PDF | ✅ |
 | [`ATTRIBUTIONS.md`](ATTRIBUTIONS.md) | Autoria e licença de **todo** ativo | ✅ obrigatório |
@@ -51,7 +53,7 @@ código](docs/jogo/codigo.md).
 design/tokens.json
    └── ferramentas/gerar_tokens.py
          ├── css/tokens.css              o que o navegador lê
-         ├── ../docs/02-analise-sistemas/prototipos/  referência de cor (pulada se a pasta não existir)
+         ├── docs/analise/prototipos/   paleta-e-tipografia.md e conferência do guia de estilo
          └── assets/marca/paleta.png     a folha de amostras
    └── ferramentas/paleta.py  ← lida por gerar_sprites.py e gerar_marca.py
 ```
@@ -93,7 +95,7 @@ O projeto tem duas verificações que **falham de propósito**, em vez de avisar
    preferência estética — é requisito funcional, e requisito que depende de
    alguém lembrar de conferir não é requisito.
 2. **Conteúdo.** `validar_conteudo.py` aplica as constraints do DDL (o modelo
-   físico está em `docs/39-03-modelo-fisico-e-ddl.pdf`) sobre `js/dominio/`.
+   físico está em [`docs/dados/03-modelo-fisico-e-DDL.md`](docs/dados/03-modelo-fisico-e-DDL.md)) sobre `js/dominio/`.
    O conteúdo educativo fica separado do código — decisão **AR-04** — e é o
    validador que garante que essa separação não vira liberdade para escrever
    qualquer coisa.
@@ -113,7 +115,22 @@ A regra operacional do Plano de Aquisições §3: **nenhum arquivo entra em
 ## Documentação
 
 Os documentos em [`docs/`](docs/) vão do business case ao termo de
-encerramento, numerados na ordem de leitura.
-A gerência do projeto — TAP, EAP, cronograma, riscos — é conduzida na
-disciplina *Projeto em Gerência de Software*, em
-[`academy/graduations/ads-unisuam/2026/projeto-em-gerencia-softwares/`](../../../../graduations/ads-unisuam/2026/projeto-em-gerencia-softwares/).
+encerramento, organizados por tema. Cada um existe em Markdown, que é a fonte, e
+em PDF, gerado no estilo do jogo. O índice comentado está em
+[`docs/README.md`](docs/README.md) ([PDF](docs/indice.pdf)).
+
+| Pasta | Conteúdo |
+|---|---|
+| [`docs/gestao/`](docs/gestao/) | Gerenciamento do projeto (PMI/PMBOK): business case, TAP, escopo, EAP, cronograma, custos, riscos, mudanças |
+| [`docs/analise/`](docs/analise/) | Entrevistas, backlog, protótipos e marca, requisitos e rastreabilidade |
+| [`docs/uml/`](docs/uml/) | Casos de uso, classes, sequência, atividades, estados, componentes |
+| [`docs/dados/`](docs/dados/) | Modelos conceitual, lógico e físico (DDL) e dicionário de dados |
+| [`docs/regras/`](docs/regras/) | Catálogo de regras de negócio, tabelas de decisão e BPMN |
+| [`docs/aulas/`](docs/aulas/) | Material didático sobre o processo |
+| [`docs/testes/`](docs/testes/) | Plano de testes, guia de execução e controle, modelo de status |
+| [`docs/encerramento/`](docs/encerramento/) | Termo de encerramento, lições aprendidas, guia do relatório final e conformidade do jogo |
+| [`docs/relatorio/`](docs/relatorio/) | O relatório final de extensão entregue (`.docx` e `.pdf`) |
+| [`docs/jogo/`](docs/jogo/) | Documentação, manual, explicação do código e vídeo do jogo |
+
+Para gerar os PDFs de novo depois de editar um `.md`, rode
+`python3 docs/latex/md2tex.py` (detalhes em [`docs/latex/manual.md`](docs/latex/manual.md)).

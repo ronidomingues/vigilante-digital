@@ -14,7 +14,7 @@ frente do avaliador em 05/12.
 Sem banco instalado, quem faz valer essa regra? Ninguem. Este script faz.
 
 Ele le os arquivos de dados em js/dominio/ e aplica, uma por uma, as mesmas
-restricoes declaradas em docs/04-modelagem-dados/03-modelo-fisico-e-DDL.md,
+restricoes declaradas em docs/dados/03-modelo-fisico-e-DDL.md,
 mais os requisitos de conteudo RF-29 e RF-30. Se qualquer uma falhar, sai com
 codigo 1 - o que permite plugar isto num hook de commit ou num CI.
 

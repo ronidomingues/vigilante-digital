@@ -32,7 +32,7 @@ import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.join(AQUI, "..")
-DOCS = os.path.join(RAIZ, "..", "docs", "02-analise-sistemas", "prototipos")
+DOCS = os.path.join(RAIZ, "docs", "analise", "prototipos")
 TOKENS = os.path.join(RAIZ, "design", "tokens.json")
 
 falhas = []
@@ -301,8 +301,8 @@ def gerar_doc():
     A("| **Autor** | 🎩 `[AS]` |")
     A("| **Pacote EAP** | 1.3.4.2 |")
     A("| **Natureza** | ⚙️ **DOCUMENTO GERADO** — não edite à mão |")
-    A("| **Fonte** | `vigilante-digital/design/tokens.json` |")
-    A("| **Gerador** | `vigilante-digital/ferramentas/gerar_tokens.py` |")
+    A("| **Fonte** | `design/tokens.json` |")
+    A("| **Gerador** | `ferramentas/gerar_tokens.py` |")
     A("")
     A("---")
     A("")

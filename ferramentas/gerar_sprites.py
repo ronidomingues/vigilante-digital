@@ -6,7 +6,7 @@ Os PNG em assets/sprites/ sao ARTEFATOS GERADOS. Nao os edite a mao:
 altere este script e rode `python3 ferramentas/gerar_sprites.py`.
 
 Toda cor sai da paleta verificada do Guia de Estilo Acessivel
-(docs/02-analise-sistemas/prototipos/02-guia-de-estilo-acessivel.md).
+(docs/analise/prototipos/02-guia-de-estilo-acessivel.md).
 Nenhuma cor nova entra sem razao de contraste calculada - a funcao
 verificar_contraste() ao final falha o build se alguma violar o minimo.
 """

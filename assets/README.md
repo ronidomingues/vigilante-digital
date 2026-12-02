@@ -32,7 +32,7 @@ conta, nenhum download em tempo de execução.
 Três razões, na ordem em que pesaram:
 
 1. **Licença.** Asset gerado por script autoral não tem terceiro no meio. A política
-   de licenciamento (`docs/16-14-plano-de-aquisicoes.pdf` §2)
+   de licenciamento ([`docs/gestao/14-plano-de-aquisicoes.md`](../docs/gestao/14-plano-de-aquisicoes.md) §2)
    proíbe qualquer arquivo sem licença declarada — e a forma mais segura de cumprir
    isso é não depender de arquivo de terceiro.
 2. **Conformidade verificável.** `gerar_sprites.py` calcula a razão de contraste WCAG
