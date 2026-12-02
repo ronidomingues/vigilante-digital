@@ -10,6 +10,7 @@ cartão explica qual sinal denunciava aquela mensagem.
 | Este README | Entender o que é o jogo e como ele funciona |
 | [Manual de uso](manual.md) ([PDF](manual.pdf)) | Jogar, passo a passo |
 | [Explicação do código](codigo.md) | Manter e estender o código |
+| [Vídeo de demonstração](demonstracao.mp4) | Ver uma partida completa da fase 1 (2 min 14 s) |
 
 ## Por que existe
 

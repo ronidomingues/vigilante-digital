@@ -19,7 +19,8 @@ tracejada**. Ao encostar num golpe, um cartão explica qual dos cinco sinais de
 alerta o denunciava. Setas ou W, A, S, D para andar; P ou Esc para pausar; no
 celular, as setas aparecem na tela.
 
-O passo a passo está no [manual de uso](docs/jogo/manual.md)
+Veja o [vídeo de demonstração](docs/jogo/demonstracao.mp4) (2 min 14 s, uma
+partida completa da fase 1). O passo a passo está no [manual de uso](docs/jogo/manual.md)
 ([PDF](docs/jogo/manual.pdf)); o funcionamento, na [documentação do
 jogo](docs/jogo/README.md); o código, parte por parte, na [explicação do
 código](docs/jogo/codigo.md).
@@ -37,7 +38,7 @@ código](docs/jogo/codigo.md).
 | [`ferramentas/`](ferramentas/) | Os geradores e os validadores, em Python | ✅ |
 | [`css/tokens.css`](css/tokens.css) | Gerado por `gerar_tokens.py` | ❌ gerado |
 | [`assets/`](assets/) | Sprites, áudio e marca — gerados por script | ❌ gerado |
-| [`docs/`](docs/) | 51 documentos do projeto + `main.pdf`, o compêndio | ❌ compilado |
+| [`docs/`](docs/) | Os documentos do projeto, numerados na ordem de leitura | ❌ compilado |
 | [`docs/jogo/`](docs/jogo/) | Documentação, manual e explicação do código do jogo | ✅ (o `manual.pdf` é gerado) |
 | [`docs/pdf/`](docs/pdf/) | O gerador dos manuais em PDF | ✅ |
 | [`ATTRIBUTIONS.md`](ATTRIBUTIONS.md) | Autoria e licença de **todo** ativo | ✅ obrigatório |
@@ -111,8 +112,8 @@ A regra operacional do Plano de Aquisições §3: **nenhum arquivo entra em
 
 ## Documentação
 
-Os 51 documentos em [`docs/`](docs/) vão do business case ao termo de
-encerramento, numerados na ordem de leitura. `docs/main.pdf` é o compêndio.
+Os documentos em [`docs/`](docs/) vão do business case ao termo de
+encerramento, numerados na ordem de leitura.
 A gerência do projeto — TAP, EAP, cronograma, riscos — é conduzida na
 disciplina *Projeto em Gerência de Software*, em
 [`academy/graduations/ads-unisuam/2026/projeto-em-gerencia-softwares/`](../../../../graduations/ads-unisuam/2026/projeto-em-gerencia-softwares/).
