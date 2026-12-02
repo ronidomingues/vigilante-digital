@@ -22,28 +22,27 @@ Se já houver apelidos guardados no aparelho, eles aparecem em botões no alto d
 
 | Mensagem que aparece | O que quer dizer |
 |---|---|
-| Escreva um apelido para continuar. | O campo ficou vazio |
-| O apelido precisa ter pelo menos 2 letras. | Apelido curto demais |
-| Já existe alguém com esse apelido… | Outra pessoa deste aparelho já usa esse apelido. Toque no seu nome na lista ou escolha outro |
+| O apelido precisa ter entre 2 e 20 letras | O campo ficou vazio, ou o apelido é curto ou longo demais |
+| Este apelido já está sendo usado. Escolha outro. | Outra pessoa deste aparelho já usa esse apelido. Se for você, toque no seu nome na lista |
 
-## 3. As instruções (6 passos)
+## 3. O tutorial (6 passos)
 
-Na primeira vez de cada apelido, as instruções abrem sozinhas.
+Na primeira vez de cada apelido, o tutorial abre sozinho.
 
 1. **Passo 1 — andar.** Use as setas do teclado (ou W, A, S, D). No celular, toque nas
    setas da tela. O botão **Próximo** só libera depois que o boneco andar um pouco.
 2. **Passos 2 a 6 — os cinco sinais de golpe.** Cada passo mostra um sinal, a explicação
    e um exemplo. Leia com calma e aperte **Próximo**.
 
-Para pular, aperte **Pular instruções**, no canto superior. Para rever depois, use
-**Ver as instruções de novo** na tela de escolha da fase.
+Para pular, aperte **Pular tutorial**, no canto superior. Para rever depois, use
+**Ver o tutorial de novo** na tela de escolha da fase.
 
 ## 4. Escolher a fase
 
 | Fase | Onde se passa |
 |---|---|
-| 1 — Mensagens | Aplicativo de mensagens do celular |
-| 2 — Redes Sociais | Mural de rede social |
+| 1 — Mensagens | SMS e aplicativos de mensagem |
+| 2 — Redes Sociais | Feed de rede social |
 | 3 — E-mail e Banco | Caixa de entrada de e-mail |
 
 As três ficam liberadas. A fase 1 é a mais calma; a 3, a mais rápida.
@@ -99,8 +98,8 @@ A partida termina quando o tempo acaba (fase concluída) ou quando as três vida
 A tela de fim mostra, nesta ordem:
 
 1. a pontuação, as mensagens boas coletadas e os golpes em que você encostou;
-2. **Como você está indo** — os sinais em que você precisa prestar mais atenção e os que
-   você já reconhece bem, com a porcentagem e uma barra;
+2. **Como você está indo** — primeiro os sinais que você já reconhece bem, depois os
+   que pedem mais atenção (o mais difícil por último), com a porcentagem e uma barra;
 3. **Melhores pontuações** da fase, com a sua marcada como "você agora".
 
 Aperte **Jogar de novo** ou **Escolher outra fase**.
@@ -114,15 +113,18 @@ Na tela de escolha da fase:
 
 ## 10. Trocar de jogador
 
-Na tela de escolha da fase, aperte **Trocar de jogador**. A tela inicial volta com a lista
-de apelidos. Cada apelido tem o seu próprio desempenho.
+Na tela de escolha da fase, aperte **Trocar de jogador**. Durante a partida, aperte
+**Pausar** e depois **Trocar de jogador**: a partida em andamento é encerrada (não entra no
+ranking). A tela inicial volta com a lista de apelidos. Cada apelido tem o seu próprio
+desempenho.
 
 ## 11. Apagar os dados
 
-1. Na tela inicial, aperte **Apagar meus dados**.
-2. Confirme em **Sim, apagar tudo**.
+1. Escolha o seu apelido e, na tela de escolha da fase, aperte **Apagar meus dados**.
+2. Confirme em **Sim, apagar meus dados**.
 
-Isso remove apelidos, pontuações e desempenho guardados no aparelho. Não dá para desfazer.
+Isso remove o seu apelido, as suas pontuações e o seu desempenho guardados no aparelho. Os
+outros jogadores continuam como estão. Não dá para desfazer.
 
 ## 12. Problemas comuns
 

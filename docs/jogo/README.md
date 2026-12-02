@@ -51,9 +51,9 @@ lento, linguagem do dia a dia, D-pad na tela para quem não usa teclado e nenhum
 
 | Fase | Ambiente | Sinais que mais aparecem | Ritmo |
 |---|---|---|---|
-| 1 — Mensagens | Aplicativo de mensagens do celular | Urgência artificial, remetente que não confere | Mensagem nova a cada 2,4 s, 40% golpes |
-| 2 — Redes Sociais | Mural de rede social | Vantagem boa demais, link estranho | A cada 2,0 s, 45% golpes |
-| 3 — E-mail e Banco | Caixa de entrada | Pedido de senha, link estranho, remetente | A cada 1,8 s, 50% golpes |
+| 1 — Mensagens | SMS e aplicativos de mensagem | Urgência artificial, remetente que não confere | Mensagem nova a cada 2,2 s, 40% golpes |
+| 2 — Redes Sociais | Feed de rede social | Vantagem boa demais, link estranho | A cada 1,9 s, 50% golpes |
+| 3 — E-mail e Banco | Caixa de entrada de e-mail | Pedido de senha, link estranho, remetente | A cada 1,6 s, 60% golpes |
 
 ### Os cinco sinais de alerta
 
@@ -72,7 +72,7 @@ remetentes são inventados.
 ## Conceitos
 
 - **Golpe x legítima, sem depender de cor.** Cada mensagem tem três sinais redundantes:
-  o ícone (✓ ou !), a forma da borda (inteira ou tracejada) e a cor (verde ou vermelha).
+  o ícone (✓ ou !), a forma da borda (inteira e arredondada, ou tracejada e de canto reto) e a cor (verde ou vermelha).
   Quem não distingue cores joga igual.
 - **Cartão educativo.** É o centro do produto. Ele mostra a mensagem, o nome do sinal e
   a explicação, e só fecha quando a pessoa confirma ("Entendi" ou qualquer tecla).
@@ -88,7 +88,7 @@ remetentes são inventados.
 | Apelido, partidas, desempenho por sinal, preferência de som | Só no navegador do próprio aparelho (`localStorage`) | Nome real, e-mail, telefone, CPF ou qualquer outro dado pessoal |
 
 Nada é enviado pela internet: o jogo não faz nenhuma requisição de rede, não usa cookie e
-não carrega nada de fora. O botão **Apagar meus dados** remove tudo em dois cliques.
+não carrega nada de fora. O botão **Apagar meus dados** remove, em dois cliques, o apelido, as partidas e o desempenho de quem está jogando; os outros jogadores do aparelho continuam como estão.
 Se o navegador não permitir guardar dados (algumas janelas anônimas), o jogo funciona do
 mesmo jeito e avisa que o placar some ao fechar a página.
 
