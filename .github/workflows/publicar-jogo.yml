@@ -1,0 +1,88 @@
+# Copia para andradasdev/vg-digital só os arquivos de que o jogo precisa para
+# rodar, a cada mudança do jogo na main. Lá, outro workflow publica no Pages.
+# Documentação: docs/publicacao/
+name: Publicar o jogo no vg-digital
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "css/**"
+      - "js/**"
+      - "assets/**"
+      - "testes/**"
+      - "LICENSE"
+      - "ATTRIBUTIONS.md"
+      - ".github/workflows/publicar-jogo.yml"
+  workflow_dispatch:
+
+# O GITHUB_TOKEN só lê este repositório; o envio usa a deploy key do destino.
+permissions:
+  contents: read
+
+# Um envio por vez, na ordem em que os pushes chegaram.
+concurrency:
+  group: publicar-jogo
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      DESTINO: andradasdev/vg-digital
+    steps:
+      - name: Baixar o projeto
+        uses: actions/checkout@v7
+
+      - name: Testar as regras do jogo antes de publicar
+        run: node --test testes/
+
+      - name: Conferir o conteúdo educativo
+        run: python3 ferramentas/validar_conteudo.py
+
+      - name: Montar a pasta só com o que o jogo precisa
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/jogo/assets/fontes" "$RUNNER_TEMP/jogo/assets/marca"
+          cp -r index.html css js LICENSE ATTRIBUTIONS.md "$RUNNER_TEMP/jogo/"
+          cp -r assets/sprites assets/audio "$RUNNER_TEMP/jogo/assets/"
+          cp assets/fontes/*.woff2 assets/fontes/OFL.txt "$RUNNER_TEMP/jogo/assets/fontes/"
+          cp assets/marca/favicon.svg assets/marca/simbolo.svg "$RUNNER_TEMP/jogo/assets/marca/"
+          # todo script do index.html precisa ter vindo junto
+          grep -oE 'src="js/[^"]+"' index.html | cut -d'"' -f2 | while read -r s; do
+            test -f "$RUNNER_TEMP/jogo/$s" || { echo "::error::Faltou $s"; exit 1; }
+          done
+          find "$RUNNER_TEMP/jogo" -type f | sort
+
+      - name: Preparar a chave de envio
+        env:
+          CHAVE: ${{ secrets.VG_DIGITAL_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$CHAVE" || { echo "::error::O secret VG_DIGITAL_DEPLOY_KEY não está configurado"; exit 1; }
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$CHAVE" > "$HOME/.ssh/vg_digital"
+          chmod 600 "$HOME/.ssh/vg_digital"
+          # chave pública oficial do github.com (gh api meta), fixada para não aceitar outro servidor
+          echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > "$HOME/.ssh/known_hosts"
+
+      - name: Enviar para o vg-digital
+        env:
+          GIT_SSH_COMMAND: ssh -i "$HOME/.ssh/vg_digital" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes
+        run: |
+          set -euo pipefail
+          git clone -q --depth 1 "git@github.com:$DESTINO.git" "$RUNNER_TEMP/destino"
+          # README.md e .github/ são do destino e ficam; o resto é espelho da pasta montada
+          rsync -a --delete --exclude .git --exclude .github --exclude README.md "$RUNNER_TEMP/jogo/" "$RUNNER_TEMP/destino/"
+          cd "$RUNNER_TEMP/destino"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nada mudou no jogo; nada a enviar."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m ":rocket: chore(jogo): Sincronizando com ronidomingues/vigilante-digital@${GITHUB_SHA::7}"
+          git push -q origin HEAD:main
+          git log --oneline -1
