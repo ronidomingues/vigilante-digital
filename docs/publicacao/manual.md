@@ -41,21 +41,24 @@ passo.
 
 ## 4. Configurar a chave (uma vez só)
 
-A sincronização precisa de uma deploy key. Gere o par de chaves, ponha a pública no
+A sincronização precisa de uma deploy key. A organização `andradasdev` precisa permitir deploy
+keys (**Settings → Member privileges → Deploy keys**); sem isso, a API responde *Deploy keys are
+disabled for this repository*. Gere o par de chaves, ponha a pública no
 `vg-digital` (com escrita) e a privada no secret deste repositório, e apague a privada do
 computador:
 
 ```bash
 D=$(mktemp -d)
 ssh-keygen -q -t ed25519 -N "" -C "vigilante-digital -> vg-digital" -f "$D/chave"
-gh repo deploy-key add "$D/chave.pub" -R andradasdev/vg-digital --allow-write \
-   --title "Publicação a partir de ronidomingues/vigilante-digital"
+gh api -X POST repos/andradasdev/vg-digital/keys -F read_only=false \
+   -f title="Publicação a partir de ronidomingues/vigilante-digital" -f key="$(cat "$D/chave.pub")"
 gh secret set VG_DIGITAL_DEPLOY_KEY -R ronidomingues/vigilante-digital < "$D/chave"
 shred -u "$D/chave" && rm -rf "$D"
 ```
 
 Para trocar a chave (se ela vazar, por exemplo), apague a antiga em **Settings → Deploy keys**
-do `vg-digital` e repita os comandos.
+do `vg-digital` e repita os comandos. Para conferir: `gh api repos/andradasdev/vg-digital/keys`
+e `gh secret list -R ronidomingues/vigilante-digital`.
 
 ## 5. Ler as mensagens
 
@@ -63,6 +66,7 @@ do `vg-digital` e repita os comandos.
 |---|---|
 | `Nada mudou no jogo; nada a enviar.` | Os arquivos do jogo já eram iguais aos do `vg-digital`. Normal |
 | `O secret VG_DIGITAL_DEPLOY_KEY não está configurado` | Falta a chave (seção 4) |
+| `Deploy keys are disabled for this repository` (ao criar a chave) | A organização bloqueia deploy keys; libere em **Settings → Member privileges** (seção 4) |
 | `Faltou js/...` | O `index.html` carrega um script que não foi copiado. Confira o passo **Montar a pasta** do workflow |
 | `Falta o arquivo ...` (no `vg-digital`) | O jogo chegou incompleto; a página não é publicada até isso ser resolvido |
 | Teste falhou em **Testar as regras do jogo** | Uma regra quebrou: nada é enviado. Corrija e faça um push novo |

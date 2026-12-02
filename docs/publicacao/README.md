@@ -50,7 +50,7 @@ https://andradasdev.github.io/vg-digital/
 
 | Conceito | O que é aqui |
 |---|---|
-| Deploy key | Uma chave SSH ligada a **um único** repositório. A pública fica no `vg-digital`, com permissão de escrita; a privada fica no secret `VG_DIGITAL_DEPLOY_KEY` deste repositório. Ela não abre nenhum outro repositório da conta |
+| Deploy key | Uma chave SSH ligada a **um único** repositório. A pública fica no `vg-digital`, com permissão de escrita; a privada fica no secret `VG_DIGITAL_DEPLOY_KEY` deste repositório. Ela não abre nenhum outro repositório da conta. A organização `andradasdev` precisa permitir deploy keys |
 | Por que não o `GITHUB_TOKEN` | O token automático de um workflow só escreve no próprio repositório. Para escrever no `vg-digital`, é preciso outra credencial |
 | Espelho | O destino fica igual à pasta montada: arquivo apagado aqui é apagado lá (`rsync --delete`). Só o `README.md` e a pasta `.github/` do destino são preservados |
 | Pages por workflow | O `vg-digital` publica com as Actions oficiais do Pages (`configure-pages`, `upload-pages-artifact`, `deploy-pages`), sem Jekyll |
