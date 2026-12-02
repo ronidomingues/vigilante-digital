@@ -1,7 +1,7 @@
 /* ==========================================================================
    Vigilante Digital - Banco de conteudo educativo
    --------------------------------------------------------------------------
-   Espelha a tabela `mensagem` de docs/04-modelagem-dados/03-modelo-fisico-e-DDL.md
+   Espelha a tabela `mensagem` de docs/dados/03-modelo-fisico-e-DDL.md
 
    AR-04 / RNF-31: ESTE ARQUIVO CONTEM APENAS DADOS. Nenhuma funcao, nenhuma
    regra, nenhum acesso ao DOM. O motivo e gestao de risco (R-05): se o

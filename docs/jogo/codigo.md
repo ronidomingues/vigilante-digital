@@ -2,8 +2,9 @@
 
 Para quem vai manter o jogo. Os blocos, funções e classes são citados pelo nome; os
 requisitos (RF, RNF) e as regras de negócio (RN) são os da documentação do projeto
-(`docs/28-03-requisitos-funcionais.pdf`, `docs/29-04-requisitos-nao-funcionais.pdf` e
-`docs/41-01-catalogo-de-regras-de-negocio.pdf`).
+([requisitos funcionais](../analise/requisitos/03-requisitos-funcionais.md),
+[não funcionais](../analise/requisitos/04-requisitos-nao-funcionais.md) e
+[catálogo de regras de negócio](../regras/01-catalogo-de-regras-de-negocio.md)).
 
 ## 1. Estrutura
 
