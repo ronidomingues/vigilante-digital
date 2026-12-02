@@ -53,7 +53,6 @@
 
       <nav class="acoes-secundarias" aria-label="Outras opções">
         <button type="button" class="botao secundario" data-acao="ranking">Ver ranking</button>
-        <button type="button" class="botao secundario" data-acao="apagar">Apagar meus dados</button>
       </nav>
     </section>
 
@@ -67,9 +66,10 @@
       <nav class="acoes-secundarias" aria-label="Opções do perfil">
         <button type="button" class="botao secundario" data-acao="desempenho">Meu desempenho</button>
         <button type="button" class="botao secundario" data-acao="ranking">Ver ranking</button>
-        <button type="button" class="botao secundario" data-acao="tutorial">Ver as instruções de novo</button>
+        <button type="button" class="botao secundario" data-acao="tutorial">Ver o tutorial de novo</button>
         <button type="button" class="botao secundario" data-acao="som" aria-pressed="false">Som: ligado</button>
         <button type="button" class="botao secundario" data-acao="trocar">Trocar de jogador</button>
+        <button type="button" class="botao secundario" data-acao="apagar">Apagar meus dados</button>
       </nav>
     </section>
 
@@ -77,7 +77,7 @@
     <section id="tela-tutorial" class="tela" aria-labelledby="titulo-tutorial" hidden>
       <div class="barra-tutorial">
         <p id="passo-tutorial" class="passo">Passo 1 de 6</p>
-        <button type="button" class="botao secundario" data-acao="pular-tutorial">Pular instruções</button>
+        <button type="button" class="botao secundario" data-acao="pular-tutorial">Pular tutorial</button>
       </div>
       <ol class="bolinhas" aria-hidden="true" id="bolinhas-tutorial"></ol>
 
@@ -222,6 +222,7 @@
       <div class="acoes">
         <button type="button" class="botao primario" data-acao="continuar">Continuar</button>
         <button type="button" class="botao secundario" data-acao="sair-partida">Sair da partida</button>
+        <button type="button" class="botao secundario" data-acao="trocar-na-pausa">Trocar de jogador</button>
       </div>
     </div>
   </div>
@@ -229,11 +230,12 @@
   <!-- ============================================================ CONFIRMAR APAGAR -->
   <div id="confirmar-apagar" class="sobreposicao" hidden>
     <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="apagar-titulo" aria-describedby="apagar-texto">
-      <h2 id="apagar-titulo" class="titulo-tela">Apagar todos os dados?</h2>
-      <p id="apagar-texto">Isto apaga os apelidos, as pontuações e o desempenho guardados
-        neste aparelho. Não dá para desfazer.</p>
+      <h2 id="apagar-titulo" class="titulo-tela">Apagar os seus dados?</h2>
+      <p id="apagar-texto">Isto apaga o apelido <strong id="apagar-apelido"></strong>, as suas
+        pontuações e o seu desempenho guardados neste aparelho. Os outros jogadores
+        continuam como estão. Não dá para desfazer.</p>
       <div class="acoes">
-        <button type="button" class="botao perigo" data-acao="confirmar-apagar">Sim, apagar tudo</button>
+        <button type="button" class="botao perigo" data-acao="confirmar-apagar">Sim, apagar meus dados</button>
         <button type="button" class="botao secundario" data-acao="cancelar-apagar">Não, voltar</button>
       </div>
     </div>
@@ -257,6 +259,8 @@
   <script src="js/grafico/Sprite.js"></script>
   <script src="js/grafico/Avatar.js"></script>
   <script src="js/grafico/Cenario.js"></script>
+  <script src="js/grafico/Recursos.js"></script>
+  <script src="js/grafico/AjusteDeCanvas.js"></script>
   <script src="js/entrada/InputManager.js"></script>
   <script src="js/entrada/TecladoInput.js"></script>
   <script src="js/entrada/ToqueInput.js"></script>
@@ -264,6 +268,10 @@
   <script src="js/servicos/GerenciadorAudio.js"></script>
   <script src="js/interface/CartaoEducativo.js"></script>
   <script src="js/interface/Interface.js"></script>
+  <script src="js/interface/PainelResultados.js"></script>
+  <script src="js/interface/AcoesDaTela.js"></script>
+  <script src="js/controle/ControlePartida.js"></script>
+  <script src="js/controle/ControleTutorial.js"></script>
   <script src="js/Jogo.js"></script>
   <script src="js/main.js"></script>
 </body>

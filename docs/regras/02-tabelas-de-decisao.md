@@ -87,7 +87,7 @@ denuncia a omissão que a leitura não denuncia.
 | A1 — Nada a fazer | ✕ | | | |
 | A2 — Somar 10 pontos *(RN-09)* | | ✕ | | |
 | A3 — Tocar som de acerto | | ✕ | | |
-| A4 — Registrar acerto no sinal | | ✕ | | |
+| A4 — ~~Registrar acerto no sinal~~ *(retirada na v1.1: mensagem legítima não tem sinal; o acerto por sinal é o golpe que some sem ser tocado — Dicionário de Dados, `acertos`)* | | | | |
 | A5 — Subtrair 1 vida *(RN-10)* | | | ✕ | ✕ |
 | A6 — Registrar erro no sinal *(RN-22)* | | | ✕ | ✕ |
 | A7 — Tocar som **suave** *(RN-17)* | | | ✕ | ✕ |

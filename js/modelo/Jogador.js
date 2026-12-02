@@ -25,14 +25,11 @@ VD.Jogador = class Jogador {
   /* RN-01 e RN-02. Devolve null se estiver tudo certo, ou o motivo em
      linguagem do dia a dia (RF-05). `existentes` = apelidos ja usados. */
   static validarApelido(apelido, existentes) {
+    /* Mensagens e regras do catalogo (RN-01, RN-02) e da TD-02: tamanho de
+       2 a 20 depois do trim; unicidade exata, como UNIQUE(apelido) no DDL. */
     const limpo = (apelido || "").trim();
-    if (limpo.length === 0) return "Escreva um apelido para continuar.";
-    if (limpo.length < 2) return "O apelido precisa ter pelo menos 2 letras.";
-    if (limpo.length > 20) return "O apelido pode ter no máximo 20 letras.";
-    const igual = (existentes || []).some(function (a) {
-      return a.toLocaleLowerCase("pt-BR") === limpo.toLocaleLowerCase("pt-BR");
-    });
-    if (igual) return "Já existe alguém com esse apelido. Escolha o seu nome na lista acima ou use outro apelido.";
+    if (limpo.length < 2 || limpo.length > 20) return "O apelido precisa ter entre 2 e 20 letras";
+    if ((existentes || []).indexOf(limpo) >= 0) return "Este apelido já está sendo usado. Escolha outro.";
     return null;
   }
 

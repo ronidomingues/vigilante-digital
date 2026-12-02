@@ -1,15 +1,15 @@
 /* ==========================================================================
    GerenciadorAudio - efeitos sonoros (RF-49, RF-50, RF-51).
    --------------------------------------------------------------------------
-   Usa HTMLAudioElement, e nao Web Audio com fetch(): fetch() de arquivo
-   local e bloqueado em file://, e o jogo precisa abrir por duplo clique
-   (RNF-22). Os .wav sao sintetizados por ferramentas/gerar_audio.py.
+   Usa HTMLAudioElement, e nao Web Audio com requisicao de arquivo: ler
+   arquivo local por requisicao e bloqueado em file://, e o jogo precisa
+   abrir por duplo clique (RNF-22, AR-05). Os .wav sao sintetizados por ferramentas/gerar_audio.py.
 
    RF-51 / R-16: navegadores bloqueiam som antes do primeiro gesto do
-   usuario. Por isso nada e carregado ate inicializar(), chamada no
-   primeiro clique ou tecla.
+   usuario. Por isso nada e carregado ate inicializar(), chamada quando o
+   InputManager avisa do primeiro clique ou tecla.
 
-   RNF-35: se o navegador recusar o som, o jogo segue em silencio, sem
+   RNF-37: se o navegador recusar o som, o jogo segue em silencio, sem
    erro no console - toda reproducao tem a promessa tratada.
    ========================================================================== */
 var VD = VD || {};

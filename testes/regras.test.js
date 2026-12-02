@@ -124,8 +124,18 @@ test("RF-05 / RN-01 / RN-02: apelido vazio, curto, longo ou repetido e recusado"
   assert.ok(VD.Jogador.validarApelido("   ", []));
   assert.ok(VD.Jogador.validarApelido("A", []));
   assert.ok(VD.Jogador.validarApelido("x".repeat(21), []));
-  assert.ok(VD.Jogador.validarApelido("marlene", ["Marlene"]));
+  assert.ok(VD.Jogador.validarApelido("Marlene", ["Marlene"]));
   assert.equal(VD.Jogador.validarApelido("  Antonio ", ["Marlene"]), null);
+  assert.equal(VD.Jogador.validarApelido("Ab", []), null, "2 letras e o limite inferior aceito");
+  assert.equal(VD.Jogador.validarApelido("x".repeat(20), []), null, "20 letras e o limite superior aceito");
+});
+
+test("RN-01 / RN-02 / TD-02: as mensagens sao as do catalogo de regras", function () {
+  const VD = carregar();
+  assert.equal(VD.Jogador.validarApelido("A", []), "O apelido precisa ter entre 2 e 20 letras");
+  assert.equal(VD.Jogador.validarApelido("", []), "O apelido precisa ter entre 2 e 20 letras");
+  assert.equal(VD.Jogador.validarApelido("Marlene", ["Marlene"]), "Este apelido já está sendo usado. Escolha outro.");
+  assert.equal(VD.Jogador.validarApelido("marlene", ["Marlene"]), null, "UNIQUE(apelido) diferencia maiusculas");
 });
 
 /* ------------------------------------------------------------ partida */
@@ -181,6 +191,21 @@ test("RF-35 / RN-14: tres golpes levam a DERROTA depois do ultimo cartao", funct
   assert.equal(p.verificarDerrota(), true);
   assert.equal(p.resultado, "DERROTA");
   assert.equal(p.paraRegistro().erros, 3);
+});
+
+test("RF-35 / RN-13 / TD-01: golpe e fim do tempo no mesmo passo: cartao primeiro, vitoria depois", function () {
+  const VD = carregar();
+  const p = montarPartida(VD);
+  p.iniciar();
+  mensagemNoAvatar(VD, p, "GOLPE");
+  p.tempoRestante = 0.01;
+  const primeiro = p.atualizar(0.02, PARADO(VD)).map(function (e) { return e.tipo; });
+  assert.equal(primeiro.join(","), "ERRO", "so o cartao neste passo");
+  assert.equal(p.resultado, null);
+  assert.equal(p.verificarDerrota(), false, "ainda tem vidas");
+  const segundo = p.atualizar(0.02, PARADO(VD)).map(function (e) { return e.tipo; });
+  assert.equal(segundo.join(","), "FIM", "ao voltar do cartao a partida termina");
+  assert.equal(p.resultado, "VITORIA");
 });
 
 test("RF-33 / RF-35 / RN-13: tempo esgotado com vida = VITORIA", function () {
@@ -254,6 +279,8 @@ test("RF-38 / RF-41: a partida e gravada e sobrevive a um Repositorio novo", fun
 test("RF-39 / RN-20: so as 50 partidas mais recentes de cada jogador ficam", function () {
   const VD = carregar();
   const repo = new VD.Repositorio(armazenamentoFalso(false));
+  repo.salvarJogador(new VD.Jogador({ id: "j1", apelido: "Marlene" }));
+  repo.salvarJogador(new VD.Jogador({ id: "j2", apelido: "Antonio" }));
   const outro = montarPartida(VD);
   outro.jogador = new VD.Jogador({ id: "j2", apelido: "Antonio" });
   outro.finalizar("VITORIA");
@@ -293,6 +320,7 @@ test("RF-40 / RN-21: ranking top 5, desempate por data, sem partida abandonada",
 test("RF-42 / RN-22: desempenho por sinal acumula entre partidas", function () {
   const VD = carregar();
   const repo = new VD.Repositorio(armazenamentoFalso(false));
+  repo.salvarJogador(new VD.Jogador({ id: "j1", apelido: "Marlene" }));
   for (let i = 0; i < 2; i++) {
     const p = montarPartida(VD);
     p.acertosPorSinal = { S1: 2 };
@@ -308,16 +336,47 @@ test("RF-42 / RN-22: desempenho por sinal acumula entre partidas", function () {
   assert.ok(Math.abs(s1.taxaAcerto() - 4 / 6) < 1e-9);
 });
 
-test("RF-46 / RN-23: apagar meus dados remove tudo", function () {
+test("RF-46 / RN-23: apagar meus dados remove perfil, partidas e desempenho so deste jogador", function () {
+  const VD = carregar();
+  const repo = new VD.Repositorio(armazenamentoFalso(false));
+  repo.salvarJogador(new VD.Jogador({ id: "j1", apelido: "Marlene" }));
+  repo.salvarJogador(new VD.Jogador({ id: "j2", apelido: "Antonio" }));
+  ["j1", "j2"].forEach(function (id) {
+    const p = montarPartida(VD);
+    p.id = "p-" + id;
+    p.jogador = new VD.Jogador({ id: id, apelido: id });
+    p.errosPorSinal = { S1: 1 };
+    p.finalizar("VITORIA");
+    repo.salvarPartida(p);
+  });
+  repo.definirPerfilAtivo("j1");
+  repo.apagarJogador("j1");
+  assert.equal(repo.listarJogadores().map(function (j) { return j.id; }).join(","), "j2");
+  assert.equal(repo.listarPartidas("j1").length, 0);
+  assert.equal(repo.obterDesempenho("j1").length, 0);
+  assert.equal(repo.obterPerfilAtivo(), null);
+  assert.equal(repo.listarPartidas("j2").length, 1, "os dados do outro jogador ficam");
+  assert.equal(repo.obterDesempenho("j2").length, 1);
+});
+
+test("Dicionario de Dados: partida de jogador inexistente nao e gravada (FK)", function () {
+  const VD = carregar();
+  const repo = new VD.Repositorio(armazenamentoFalso(false));
+  const p = montarPartida(VD);
+  p.finalizar("VITORIA");
+  assert.equal(repo.salvarPartida(p), null);
+  assert.equal(repo.listarPartidas("j1").length, 0);
+});
+
+test("Dicionario de Dados: vd_esquema de outra versao reinicia os dados", function () {
   const VD = carregar();
   const mem = armazenamentoFalso(false);
+  mem.dados.vd_esquema = JSON.stringify("0.9");
+  mem.dados.vd_jogadores = JSON.stringify([{ id: "j1", apelido: "Marlene" }]);
   const repo = new VD.Repositorio(mem);
-  repo.salvarJogador(new VD.Jogador({ id: "j1", apelido: "Marlene" }));
-  repo.definirPerfilAtivo("j1");
-  repo.apagarTudo();
   assert.equal(repo.listarJogadores().length, 0);
-  assert.equal(repo.obterPerfilAtivo(), null);
   assert.equal(Object.keys(mem.dados).join(","), "vd_esquema");
+  assert.equal(JSON.parse(mem.dados.vd_esquema), "1.0");
 });
 
 test("RF-44 / RN-24: sem localStorage o jogo continua, guardando na memoria", function () {
@@ -331,7 +390,7 @@ test("RF-44 / RN-24: sem localStorage o jogo continua, guardando na memoria", fu
   assert.equal(semNada.listarJogadores().length, 0);
 });
 
-test("RNF-36: JSON corrompido no armazenamento nao derruba o jogo", function () {
+test("RNF-39: JSON corrompido no armazenamento nao derruba o jogo", function () {
   const VD = carregar();
   const mem = armazenamentoFalso(false);
   mem.dados.vd_jogadores = "{isto nao e json";

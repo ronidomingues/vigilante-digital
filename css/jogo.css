@@ -85,7 +85,23 @@ main { padding: 16px; }
   cursor: pointer;
   transition: background-color var(--transicao-max);
 }
-.botao:hover { background: var(--cenario); }
+/* Estados do Guia de Estilo: hover escurece 10%, pressionado 20%;
+   desabilitado = opacidade 50% + cadeado (nao depender so de opacidade). */
+.botao:not(:disabled):hover { cursor: pointer; filter: brightness(0.9); }
+.botao:not(:disabled):active { filter: brightness(0.8); }
+.botao.botao:disabled {                 /* .botao duas vezes: vence .botao.primario */
+  opacity: 0.5; cursor: not-allowed; position: relative; padding-left: 2.6em;
+}
+.botao:disabled::before {               /* arco do cadeado */
+  content: ""; position: absolute; left: 1em; top: 50%;
+  width: 0.5em; height: 0.45em; margin-top: -0.6em;
+  border: 0.12em solid currentColor; border-bottom: 0; border-radius: 0.3em 0.3em 0 0;
+}
+.botao:disabled::after {                /* corpo do cadeado */
+  content: ""; position: absolute; left: 0.88em; top: 50%;
+  width: 0.74em; height: 0.55em; margin-top: -0.12em;
+  background: currentColor; border-radius: 0.1em;
+}
 .botao.primario {
   min-height: var(--alvo-primario);
   background: var(--destaque);
@@ -94,7 +110,6 @@ main { padding: 16px; }
   font-size: var(--fonte-cartao);
   padding: 8px 32px;
 }
-.botao.primario:hover { filter: brightness(1.15); }
 .botao.perigo { min-height: var(--alvo-primario); background: var(--golpe); border-color: var(--golpe); color: var(--sobre-cor); }
 .botao.pequeno { min-height: var(--alvo-min); padding: 4px 14px; font-size: var(--fonte-minima); }
 .botao[aria-pressed="true"] { background: var(--cenario); }

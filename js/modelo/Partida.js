@@ -86,7 +86,10 @@ VD.Partida = class Partida {
 
     this.verificarColisoes(eventos);
 
-    if (this.vidas > 0 && this.tempoRestante <= 0) {
+    /* RN-13 / TD-01: se um golpe foi tocado neste mesmo passo, o cartao vem
+       primeiro; a vitoria sai no passo seguinte, depois que ele fechar. */
+    const abriuCartao = eventos.some(function (e) { return e.tipo === "ERRO"; });
+    if (!abriuCartao && this.vidas > 0 && this.tempoRestante <= 0) {
       this.finalizar(VD.ResultadoPartida.VITORIA);
       eventos.push({ tipo: "FIM" });
     }

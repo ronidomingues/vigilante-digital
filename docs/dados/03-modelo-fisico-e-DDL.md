@@ -366,26 +366,27 @@ CREATE INDEX idx_mensagem_fase_tipo
 -- ⚠️ A coluna `explicacao` É O CONTEÚDO EDUCATIVO DO PRODUTO.
 --    Linguagem cotidiana, sem jargão (RNF-08), até 300 caracteres.
 -- ---------------------------------------------------------------------
+-- Nomes e textos idênticos aos de js/dominio/sinaisDeAlerta.js (o que o jogo mostra).
 INSERT INTO sinal_de_alerta (codigo, nome, explicacao, exemplo) VALUES
-('S1', 'Pressa demais',
- 'Mensagens que dizem que algo vai acontecer AGORA querem que você não pense. Golpista tem pressa. Banco de verdade não ameaça bloquear sua conta em duas horas por mensagem.',
- 'SUA CONTA SERA BLOQUEADA EM 2 HORAS! Clique já.'),
+('S1', 'Urgência artificial',
+ 'O golpe cria pressa para você não ter tempo de pensar. Banco de verdade não dá prazo de duas horas. Quando a mensagem manda correr, é hora de parar.',
+ 'SUA CONTA SERÁ BLOQUEADA EM 2 HORAS!'),
 
-('S2', 'Pede senha ou código',
- 'Ninguém de verdade pede sua senha, seu PIN ou aquele código que chega por mensagem. Nem banco, nem loja, nem o suporte. Quem pede, quer roubar.',
- 'Confirme o código de 6 dígitos que enviamos.'),
+('S2', 'Pedido de senha ou código',
+ 'Nenhum banco, loja ou órgão público pede sua senha nem o código que chegou por mensagem. Quem pede é golpista. Esse código é a chave da sua conta: entregá-lo é entregar o dinheiro.',
+ 'Confirme seu código de 6 dígitos'),
 
 ('S3', 'Vantagem boa demais',
- 'Prêmio que você não disputou, desconto grande demais, dinheiro fácil. Se parece bom demais para ser verdade, é porque não é verdade.',
- 'Você ganhou R$ 5.000! Clique para receber.'),
+ 'Prêmio que você não disputou, desconto grande demais, dinheiro fácil. Ninguém dá nada de graça na rua, e também não dá pela internet. Se parece bom demais, é porque é.',
+ 'Você ganhou R$ 5.000! Clique aqui'),
 
-('S4', 'Link estranho',
- 'Endereços com letras trocadas, números no lugar de letras, ou encurtados escondendo o destino. Olhe com calma antes de tocar.',
- 'Acesse: bit.ly/banc0-oficial'),
+('S4', 'Link estranho ou encurtado',
+ 'Endereço com letras trocadas, número no lugar de letra ou endereço curto demais esconde para onde você está indo. Antes de clicar, leia o endereço devagar, da esquerda para a direita.',
+ 'bit.ly/banc0-oficial'),
 
-('S5', 'Quem mandou não confere',
- 'Empresa grande não escreve de e-mail comum nem de número desconhecido. Olhe sempre quem está mandando, não só o que está escrito.',
- 'De: Banco Confianca <atendimento2024@email-comum.com>');
+('S5', 'Remetente que não confere',
+ 'O nome diz uma coisa e o endereço diz outra. Empresa de verdade não escreve de conta de e-mail gratuita nem de número desconhecido. Confira quem está falando antes de ouvir o que ele diz.',
+ '"Seu Banco" escrevendo de @email-gratis.com');
 
 
 -- ---------------------------------------------------------------------

@@ -10,7 +10,7 @@
 | **Área PMBOK** | 2 — Gerenciamento do Escopo · Processo 5.3 *Definir o Escopo* |
 | **Entradas** | TAP v1.0 · Ata E01 · Business Case v1.1 |
 | **Saídas** | Base para a EAP (processo 5.4) |
-| **Status** | ⏳ Aguardando aprovação |
+| **Status** | ✅ Aprovado em 08/09/2026 |
 
 ---
 
@@ -292,8 +292,10 @@ Definição visual detalhada será elaborada na **Entrevista 02 (Funcional/UX)**
 
 | Papel | Nome | Assinatura | Data |
 |---|---|---|---|
-| Gerente do Projeto | Ronivaldo D. de Andrade | ☐ Elaborado | ___/___/2026 |
-| Patrocinador | Ronivaldo D. de Andrade | ☐ Aprovado | ___/___/2026 |
+| Gerente do Projeto | Ronivaldo D. de Andrade | ☑ Elaborado | 08/09/2026 |
+| Patrocinador | Ronivaldo D. de Andrade | ☑ Aprovado | 08/09/2026 |
+
+Aprovado pelo próprio autor, que é também o patrocinador: o projeto é de aprendizado em gerenciamento, planejado e aprovado pela mesma pessoa.
 
 > 🔒 Após a aprovação, este documento torna-se a **LINHA DE BASE DO ESCOPO (*scope baseline*)**,
 > junto com a EAP e o Dicionário da EAP. A partir daí, qualquer alteração só ocorre via

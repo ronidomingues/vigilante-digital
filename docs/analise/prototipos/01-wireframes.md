@@ -76,11 +76,11 @@
 ║   │              └──────────────────────┘                       │    ║
 ║   └────────────────────────────────────────────────────────────┘    ║
 ║                                                                      ║
-║   Seus dados ficam só neste computador. Nada é enviado pela          ║
+║   Seus dados ficam só neste aparelho. Nada é enviado pela            ║
 ║   internet.                              ← RF-45, aviso, 18px        ║
 ║                                                                      ║
-║   [ Ver ranking ]   [ Meu desempenho ]   [ Apagar meus dados ]       ║
-║      UC-10             UC-11 / RF-43        UC-12 / RF-46            ║
+║   [ Ver ranking ]                                                    ║
+║      UC-10    (Meu desempenho e Apagar meus dados: tela 6)           ║
 ╚══════════════════════════════════════════════════════════════════════╝
 ```
 
@@ -113,10 +113,10 @@
 ║  └─────────────────────┘  ║
 ║                           ║
 ║  Seus dados ficam só      ║
-║  neste aparelho.          ║ ← 16px
+║  neste aparelho.          ║ ← 18px (piso)
 ║                           ║
-║  [Ranking] [Desempenho]   ║
-║  [ Apagar meus dados ]    ║
+║  [ Ver ranking ]          ║
+║                           ║
 ╚═══════════════════════════╝
 ```
 
@@ -166,11 +166,11 @@
 | Passo | Conteúdo | Requisito |
 |---|---|---|
 | 1 | **Praticar o movimento** (só avança quando a pessoa move) | RF-07 |
-| 2 | Sinal **S1** — Pressa demais, com exemplo | RF-08 |
-| 3 | Sinal **S2** — Pede senha ou código | RF-08 |
+| 2 | Sinal **S1** — Urgência artificial, com exemplo | RF-08 |
+| 3 | Sinal **S2** — Pedido de senha ou código | RF-08 |
 | 4 | Sinal **S3** — Vantagem boa demais | RF-08 |
-| 5 | Sinal **S4** — Link estranho | RF-08 |
-| 6 | Sinal **S5** — Quem mandou não confere | RF-08 |
+| 5 | Sinal **S4** — Link estranho ou encurtado | RF-08 |
+| 6 | Sinal **S5** — Remetente que não confere | RF-08 |
 
 > 🎯 **O passo 1 é prático e vem antes de qualquer texto sobre golpes.**
 > Isso vem direto da persona Marlene: *"meu filho fala rápido demais e eu não entendo"*.
@@ -362,11 +362,11 @@
 ║   │                                                              │   ║
 ║   │  ✓ Você reconhece bem:                                       │   ║
 ║   │     Pedido de senha ou código      ████████████ 100%         │   ║
-║   │     Link estranho                  ██████████░░  86%         │   ║
+║   │     Link estranho ou encurtado     ██████████░░  86%         │   ║
 ║   │                                                              │   ║
 ║   │  ⚠ Preste mais atenção em:                                   │   ║
-║   │     Pressa demais                  ██████░░░░░░  64%         │   ║
-║   │     Quem mandou não confere        █████░░░░░░░  50%         │   ║
+║   │     Urgência artificial            ██████░░░░░░  64%         │   ║
+║   │     Remetente que não confere      █████░░░░░░░  50%         │   ║
 ║   │                                                              │   ║
 ║   │   (percentual + barra + posição na lista: 3 canais, RNF-06)  │   ║
 ║   └──────────────────────────────────────────────────────────────┘   ║
@@ -379,7 +379,7 @@
 ║   └──────────────────────────────────────────────────────────────┘   ║
 ║                                                                      ║
 ║      ┌──────────────────┐      ┌──────────────────┐                  ║
-║      │  JOGAR DE NOVO   │      │      MENU        │                  ║
+║      │  JOGAR DE NOVO   │      │    OUTRA FASE    │                  ║
 ║      └──────────────────┘      └──────────────────┘                  ║
 ╚══════════════════════════════════════════════════════════════════════╝
 ```
@@ -408,12 +408,21 @@ flowchart LR
     T3 --> T5["5. Fim + diagnóstico"]
     T4 --> T5
     T5 --> T6
-    T5 --> T7["7. Menu"]
-    T7 --> T1
+    T3 --> T1
+    T6 --> T1
+    T1 --> T7["7. Ranking"]
+    T6 --> T7
+    T6 --> T8["8. Meu desempenho"]
     T7 --> T6
-    T7 --> T8["8. Privacidade"]
-    T8 --> T1
+    T8 --> T6
 ```
+
+> **Atualizado em 02/12/2026 para o jogo implementado.** Não há tela de menu nem de
+> privacidade próprias: o aviso de privacidade fica na tela 1, e as opções do jogador
+> (**Meu desempenho**, **Ver o tutorial de novo**, **Trocar de jogador** e **Apagar meus
+> dados**, que apaga só os dados de quem está jogando — RN-23) ficam na tela 6. Ranking e
+> desempenho são telas próprias. A pausa da tela 3 também oferece **Trocar de jogador**
+> (RF-04). No fim (tela 5), o botão é **Escolher outra fase**.
 
 ✅ **Coerência verificada** com a Máquina de Estados (documento `uml/05`).
 

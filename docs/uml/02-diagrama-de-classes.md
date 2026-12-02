@@ -176,7 +176,7 @@ classDiagram
         -HTMLElement dpad
         +conectar(InputManager) void
         +desconectar() void
-        -aoTocar(TouchEvent) void
+        -aoTocar(PointerEvent) void
     }
 
     class Jogador {
@@ -275,10 +275,10 @@ classDiagram
     class CartaoEducativo {
         -SinalDeAlerta sinal
         -boolean visivel
-        +exibir(SinalDeAlerta) void
+        +exibir(Mensagem, number vidas, function aoFechar) void
+        +tentarFechar() void
         +fechar() void
         +estaVisivel() boolean
-        +desenhar(ctx) void
     }
 
     class Cenario {
@@ -336,7 +336,7 @@ classDiagram
     Partida --> Fase : 1
     Partida *-- Avatar : composição
     Partida *-- "0..*" Mensagem : composição
-    Partida *-- CartaoEducativo : composição
+    Jogo *-- CartaoEducativo : composição
     Partida ..> DetectorColisao : usa
 
     Avatar *-- Sprite : composição
@@ -366,7 +366,7 @@ classDiagram
 | 7 | `Partida ── Fase` | Associação | 0..* : 1 | A partida referencia a fase; a fase não pertence à partida |
 | 8 | `Partida ◆── Avatar` | Composição | 1 : 1 | O avatar só faz sentido dentro de uma partida |
 | 9 | `Partida ◆── Mensagem` | Composição | 1 : 0..* | As mensagens ativas nascem e morrem com a partida |
-| 10 | `Partida ◆── CartaoEducativo` | Composição | 1 : 1 | Existe para exibir feedback durante a partida |
+| 10 | `Jogo ◆── CartaoEducativo` | Composição | 1 : 1 | O cartão é **HTML**, e não desenho no canvas: leitor de tela, zoom de 200% e foco do teclado funcionam sem esforço. Por isso pertence ao `Jogo`, que o exibe quando a `Partida` emite o evento `ERRO` (v1.1) |
 | 11 | `Partida ┄> DetectorColisao` | Dependência | — | Usa apenas o método estático; não guarda referência |
 | 12 | `Avatar ◆── Sprite` | Composição | 1 : 1 | O sprite é parte visual do avatar |
 | 13 | `Mensagem ── SinalDeAlerta` | Associação | 0..* : 0..1 | ⚠️ `0..1` porque **mensagem legítima não tem sinal**; golpe tem exatamente 1 |
@@ -554,7 +554,23 @@ classDiagram
 | `GerenciadorAudio` | RF-49, 50, 51 | 1.4.6.1 |
 | `Cenario` | RF-14, 17 | 1.4.1.2 |
 
-✅ **14 classes + 6 enumerações + 2 tipos auxiliares · 100% rastreadas**
+### 7.1. Classes de apoio da implementação (v1.1)
+
+Para nenhuma classe passar de 200 linhas (RNF-32), o `Jogo` e a interface foram divididos.
+As classes abaixo não mudam o modelo: cada uma recebe o `Jogo` (ou a `Interface`) e faz uma
+parte do que o `Jogo` faria sozinho.
+
+| Classe | Faz | Requisitos |
+|---|---|---|
+| `Interface` | Monta e preenche as telas em HTML | RNF-30 |
+| `PainelResultados` | Diagnóstico, ranking, fim e desempenho | RF-40, 43, 53 |
+| `AcoesDaTela` | Liga os botões da página às ações do jogo | RF-04, 46 |
+| `ControlePartida` | Cria a partida, trata os eventos, abre o cartão, grava | RF-25, 35, 38 |
+| `ControleTutorial` | Os 6 passos do tutorial | RF-06 a 10 |
+| `Recursos` | Cores lidas do CSS, imagens e criação do avatar | RF-52 |
+| `AjusteDeCanvas` | Tamanho real dos canvas e limites do avatar | RNF-21 |
+
+✅ **14 classes + 7 classes de apoio + 6 enumerações + 2 tipos auxiliares · 100% rastreadas**
 
 ---
-*Diagrama de Classes · v1.0 · Pacote EAP 1.3.1.2*
+*Diagrama de Classes · v1.1 · Pacote EAP 1.3.1.2*

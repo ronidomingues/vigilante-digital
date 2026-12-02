@@ -16,18 +16,19 @@ js/
 ├── dominio/               DADOS: sinais, fases, mensagens (validados por ferramentas/validar_conteudo.py)
 ├── nucleo/                constantes.js, Vetor2D, Retangulo, DetectorColisao
 ├── modelo/                Jogador, SinalDeAlerta, Mensagem, Fase, DesempenhoPorSinal, Partida
-├── grafico/               Sprite, Avatar, Cenario
+├── grafico/               Sprite, Avatar, Cenario, Recursos, AjusteDeCanvas
 ├── entrada/               InputManager, TecladoInput, ToqueInput
 ├── servicos/              Repositorio (localStorage), GerenciadorAudio
-├── interface/             CartaoEducativo, Interface (as telas em HTML)
+├── interface/             CartaoEducativo, Interface, PainelResultados, AcoesDaTela
+├── controle/              ControlePartida, ControleTutorial
 ├── Jogo.js                máquina de estados + game loop
 └── main.js                ponto de entrada
 testes/
-├── regras.test.js         22 testes das regras, em Node, sem navegador
-└── navegador.js           46 verificações de ponta a ponta num Chromium
+├── regras.test.js         26 testes das regras, em Node, sem navegador
+└── navegador.js           49 verificações de ponta a ponta num Chromium
 ```
 
-Uma classe por arquivo (RNF-32), nomes em português (RNF-37).
+Uma classe por arquivo, nenhum arquivo com mais de 200 linhas (RNF-32), nomes em português (RNF-34).
 
 ### Decisão: scripts clássicos, e não módulos ES
 
@@ -37,13 +38,16 @@ O jogo precisa abrir por duplo clique no `index.html` (RNF-22). Navegadores bloq
 - cada arquivo é um script clássico que pendura a sua classe no objeto global `VD`
   (`var VD = VD || {}; VD.Avatar = class Avatar { … }`);
 - a **ordem** das tags `<script>` no `index.html` é a ordem das dependências: dados →
-  núcleo → modelo → gráfico → entrada → serviços → interface → `Jogo` → `main`;
+  núcleo → modelo → gráfico → entrada → serviços → interface → controle → `Jogo` → `main`;
 - os dados ficam em `.js`, e não em `.json`, pelo mesmo motivo.
 
 ## 2. Como as peças conversam
 
 ```
- main.js ──cria──► Jogo ──┬── Interface, CartaoEducativo   (HTML)
+ main.js ──cria──► Jogo ──┬── Interface, PainelResultados, CartaoEducativo (HTML)
+                          ├── AcoesDaTela                   (botões data-acao)
+                          ├── ControlePartida, ControleTutorial
+                          ├── Recursos, AjusteDeCanvas      (cores, imagens, tamanho)
                           ├── Repositorio                   (localStorage)
                           ├── GerenciadorAudio              (sons)
                           ├── InputManager ◄── TecladoInput, ToqueInput
@@ -55,7 +59,8 @@ O jogo precisa abrir por duplo clique no `index.html` (RNF-22). Navegadores bloq
 
 A regra que organiza tudo: a **Partida** só conhece regras. Ela recebe o tempo e a direção
 e devolve eventos (`ACERTO`, `ERRO`, `FIM`). Quem reage aos eventos (toca o som, abre o
-cartão, grava) é o **Jogo**. Por isso a Partida é testável no Node, sem navegador.
+cartão, grava) é o **ControlePartida**, a pedido do Jogo. Por isso a Partida é testável no
+Node, sem navegador.
 
 ## 3. Núcleo (`js/nucleo/`)
 
@@ -91,7 +96,7 @@ com o `Avatar`, o boneco: o jogador vive entre sessões, o avatar só durante a 
 | Método | Faz |
 |---|---|
 | `Jogador.novoId()` | UUID com `crypto.randomUUID`; sem contexto seguro (alguns navegadores em `file://`), usa um id de reserva |
-| `Jogador.validarApelido(apelido, existentes)` | RN-01 e RN-02: devolve `null` se o apelido serve, ou a frase que explica o problema (RF-05). A comparação ignora maiúsculas e espaços nas pontas |
+| `Jogador.validarApelido(apelido, existentes)` | RN-01, RN-02 e TD-02: devolve `null` se o apelido serve, ou a frase do catálogo de regras ("O apelido precisa ter entre 2 e 20 letras" ou "Este apelido já está sendo usado. Escolha outro."). Ignora espaços nas pontas; a unicidade é exata, como `UNIQUE(apelido)` no DDL |
 | `paraDados()` | O objeto que vai para `vd_jogadores` |
 
 ### `SinalDeAlerta`
@@ -110,7 +115,7 @@ comportam igual, só o efeito da colisão muda, e isso é da Partida.
 | `Mensagem.quebrar(ctx, texto, largura, maxLinhas)` | Quebra por palavras; palavra maior que a linha (um e-mail) é partida; o excesso vira reticências |
 | `envelhecer(dt)`, `expirou()` | Tempo de vida (RF-24) |
 | `obterRetangulo()` | A caixa de colisão |
-| `desenhar(ctx, cores, imagens)` | Cartão branco com ícone, borda inteira (legítima) ou tracejada e mais grossa (golpe) e cor: três canais, a cor por último (RNF-06). No último segundo fica translúcida, sem piscar (RNF-12) |
+| `desenhar(ctx, cores, imagens)` | Cartão branco com ícone, borda inteira e arredondada (legítima) ou tracejada, mais grossa e de canto reto (golpe, como pede o Guia de Estilo) e cor: três canais, a cor por último (RNF-06). No último segundo fica translúcida, sem piscar (RNF-12) |
 
 ### `Fase`
 
@@ -137,7 +142,9 @@ maxMensagens, margemAvatar, aleatorio}`.
 3. envelhece as mensagens; as que expiram saem, e golpe que expirou soma em `acertosPorSinal`;
 4. gera mensagem nova quando o relógio passa do `intervaloGeracao` da fase;
 5. verifica colisões (`verificarColisoes`);
-6. se o tempo acabou com vida, finaliza com `VITORIA` e emite `FIM`.
+6. se o tempo acabou com vida, finaliza com `VITORIA` e emite `FIM` — exceto se um golpe foi
+   tocado neste mesmo passo: aí o cartão vem primeiro e a vitória sai no passo seguinte,
+   quando o jogo volta do cartão (RN-13, TD-01).
 
 | Método | Regra |
 |---|---|
@@ -177,7 +184,7 @@ Padrão Strategy: o jogo nunca lê tecla nem toque (RNF-33). Ele pergunta ao `In
 
 | Classe | Papel |
 |---|---|
-| `InputManager` | Guarda os comandos segurados (`definir`, `estaPressionado`), monta a direção (`obterDirecao`), avisa acionamentos discretos aos ouvintes (`aoAcionar`, `emitir`) e solta tudo em `limpar()` |
+| `InputManager` | Guarda os comandos segurados (`definir`, `estaPressionado`), monta a direção (`obterDirecao`), avisa acionamentos discretos aos ouvintes (`aoAcionar`, `emitir`) e solta tudo em `limpar()`. `aoPrimeiroGesto(alvo, fn)` avisa uma vez do primeiro clique ou tecla, para o áudio poder nascer (RF-51) sem outra classe ouvir o teclado |
 | `TecladoInput` | Usa `event.code` (posição física: W/A/S/D funcionam em ABNT2 e em teclado americano). Ignora teclas digitadas no campo do apelido. Enter sobre um botão não vira comando (o navegador já clica), mas ainda conta como "qualquer tecla". Ao perder o foco da janela, solta tudo |
 | `ToqueInput` | O D-pad. Usa Pointer Events (toque, caneta e mouse com o mesmo código) e `setPointerCapture`, que mantém a seta "segurada" mesmo se o dedo escorregar um pouco |
 
@@ -201,12 +208,13 @@ Fachada sobre o `localStorage`. Nenhuma outra classe sabe que ele existe.
 | Método | Regra |
 |---|---|
 | `estaDisponivel()` | Grava e apaga uma chave de teste: em alguns navegadores o objeto existe, mas `setItem` falha |
-| `ler` / `gravar` | JSON inválido vira o valor padrão (RNF-36). Se gravar falhar (cota cheia), passa a usar a memória |
-| `salvarPartida(partida)` | Grava, aplica a retenção e acumula o desempenho |
+| `ler` / `gravar` | JSON inválido vira o valor padrão (RNF-39). Se gravar falhar (cota cheia), passa a usar a memória |
+| `salvarPartida(partida)` | Não grava partida de jogador inexistente (a FK do DDL). Grava, aplica a retenção e acumula o desempenho |
 | `aplicarRetencao(todas, idJogador)` | Mantém as 50 mais recentes **deste** jogador; as dos outros ficam (RN-20) |
 | `obterRanking(fase, limite)` | Maior pontuação primeiro; no empate, a mais antiga; partida `ABANDONADA` fica fora (RN-21) |
 | `acumularDesempenho(partida)` | Um registro por par (jogador, sinal), somando ao que já havia (RN-22). Vale também para partida abandonada |
-| `apagarTudo()` | Remove todas as chaves `vd_` (RF-46) |
+| `apagarJogador(id)` | RF-46 / RN-23: remove o perfil, as partidas e o desempenho deste jogador, em cascata, e limpa o perfil ativo se for ele. Os outros jogadores ficam |
+| `apagarTudo()` | Remove todas as chaves `vd_`. Usado quando `vd_esquema` é de outra versão: os dados são reiniciados |
 
 Sem armazenamento (janela anônima restrita), tudo funciona na memória até fechar a aba, e o
 Jogo mostra a faixa de aviso (RF-44).
@@ -214,10 +222,10 @@ Jogo mostra a faixa de aviso (RF-44).
 ### `GerenciadorAudio`
 
 Usa `HTMLAudioElement` com os `.wav` de `assets/audio/`, porque `fetch()` (necessário para Web
-Audio) não funciona em `file://`. Nada é criado antes de `inicializar()`, que o `main.js` chama
-no primeiro clique ou tecla: navegadores bloqueiam som antes disso (RF-51). Volume fixo em 60%
+Audio) não funciona em `file://`. Nada é criado antes de `inicializar()`, que o `main.js` liga
+ao `InputManager.aoPrimeiroGesto`: navegadores bloqueiam som antes disso (RF-51). Volume fixo em 60%
 (RF-28) e toda reprodução trata a promessa de `play()`, para não sujar o console quando o
-navegador recusa o som (RNF-35).
+navegador recusa o som (RNF-37).
 
 ## 8. Interface (`js/interface/`)
 
@@ -240,9 +248,23 @@ Monta e preenche as telas. Todo texto do jogador entra por `textContent` (RNF-30
 | `preencherFases`, `definirApelidoAtivo`, `atualizarBotoesSom` | Escolha da fase |
 | `mostrarPassoTutorial`, `liberarProximo` | Instruções |
 | `atualizarHud`, `formatarTempo`, `anunciar` | Partida (`anunciar` escreve numa região `aria-live`) |
-| `renderizarDiagnostico`, `grupoDiagnostico` | "Como você está indo": percentual, barra e posição na lista (três canais); o pior sinal primeiro |
+
+### `PainelResultados`
+
+O que a pessoa vê depois de jogar. Usa a `Interface` para criar e achar os elementos.
+
+| Método | Tela |
+|---|---|
+| `renderizarDiagnostico`, `grupoDiagnostico` | "Como você está indo": percentual, barra e posição na lista (três canais). Primeiro o que a pessoa reconhece bem; o ponto fraco fecha a lista, o pior por último (wireframe 5) |
 | `renderizarRanking`, `preencherTelaRanking` | Ranking |
 | `preencherFim`, `preencherDesempenho` | Fim e Meu desempenho |
+
+### `AcoesDaTela`
+
+Um único ouvinte de clique no documento despacha pelo atributo `data-acao`; botão novo é uma
+linha em `mapa()`. Inclui `trocar-na-pausa` (RF-04: troca de jogador pelo menu de pausa, com a
+partida contando como abandonada) e o par `apagar`/`confirmar-apagar`, que chama
+`Repositorio.apagarJogador` para o jogador ativo (RN-23).
 
 ## 9. `Jogo.js` — estados e game loop
 
@@ -254,7 +276,7 @@ Monta e preenche as telas. Todo texto do jogador entra por `textContent` (RNF-30
 | `TUTORIAL` | Instruções | `SELECAO_PERFIL` (fim ou pular) |
 | `SELECAO_PERFIL` | Escolha da fase | `JOGANDO`, `DESEMPENHO`, `RANKING`, `TUTORIAL`, `MENU` |
 | `JOGANDO` | Partida | `PAUSADO`, `FEEDBACK`, `FIM_DE_PARTIDA` |
-| `PAUSADO` | Partida + caixa de pausa | `JOGANDO`, `SELECAO_PERFIL` (sair) |
+| `PAUSADO` | Partida + caixa de pausa | `JOGANDO`, `SELECAO_PERFIL` (sair), `MENU` (trocar de jogador) |
 | `FEEDBACK` | Partida + cartão | `JOGANDO` ou `FIM_DE_PARTIDA` (se as vidas acabaram) |
 | `FIM_DE_PARTIDA` | Fim | `JOGANDO` (de novo), `SELECAO_PERFIL` |
 | `RANKING`, `DESEMPENHO` | As telas homônimas | A tela de onde vieram |
@@ -268,30 +290,36 @@ Monta e preenche as telas. Todo texto do jogador entra por `textContent` (RNF-30
 
 1. `dt` = tempo desde o quadro anterior, limitado a 0,05 s (se a aba ficou parada, o jogo
    não dá um salto);
-2. em `JOGANDO`: `partida.atualizar(dt, entrada.obterDirecao())`, atualiza o HUD e trata os
-   eventos (`tratarEventos`);
+2. em `JOGANDO`: `partidaAtual.atualizar(dt, entrada.obterDirecao())`, atualiza o HUD e
+   entrega os eventos ao `ControlePartida.tratarEventos`;
 3. desenha a partida (também em pausa e com o cartão aberto, ao fundo);
-4. no passo 1 do tutorial, move e desenha o avatar de treino e libera o **Próximo** depois de
-   120 px andados.
+4. em `TUTORIAL`: `ControleTutorial.atualizar(dt)`, que no passo 1 move e desenha o avatar de
+   treino e libera o **Próximo** depois de 120 px andados.
 
-### Outras funções
+### As classes que o Jogo usa
 
-| Função | Faz |
+O `Jogo` só orquestra; cada parte do trabalho tem a sua classe, para nenhuma passar de 200
+linhas (RNF-32). Todas recebem o próprio `Jogo` no construtor e leem dele o que precisam.
+
+| Classe (arquivo) | Faz |
 |---|---|
-| `lerCores()` | Lê as cores de `css/tokens.css` com `getComputedStyle`: o canvas usa a mesma fonte de verdade do CSS |
-| `novoAvatar()` | O sprite busca a imagem por um *getter*, então o avatar funciona mesmo se a imagem terminar de carregar depois |
-| `comecarFase(fase)` | Mostra a tela, mede o canvas e cria a `Partida` |
-| `medirMensagem(modelo)` | Abaixo de `VD.Jogo.LARGURA_ESTREITA` (560 px) o cartão ocupa a largura toda; acima, de 190 a 320 px. Fonte de 18 px sempre |
-| `abrirCartao`, `terminarPartida`, `sairDaPartida` | Reações aos eventos e gravação |
-| `ajustarCanvas()` | Ajusta o canvas ao tamanho real da moldura × `devicePixelRatio`: texto nítido e com 18 px de verdade |
-| `aoMudarVisibilidade()` | Pausa sozinho quando a aba fica escondida |
-| `ligarBotoes()` | Um único ouvinte de clique no documento despacha pelo atributo `data-acao` |
+| `ControlePartida` (`js/controle/`) | `comecar(fase)` mostra a tela, mede o canvas e cria a `Partida`; `medirMensagem(modelo)`: abaixo de `VD.ControlePartida.LARGURA_ESTREITA` (560 px) o cartão ocupa a largura toda, acima vai de 190 a 320 px, fonte de 18 px sempre; `tratarEventos`, `abrirCartao` e `terminar` reagem aos eventos e gravam; `abandonar()` encerra como `ABANDONADA` (TD-03) |
+| `ControleTutorial` (`js/controle/`) | `iniciar`, `mostrarPasso`, `avancar`, `concluir` e `atualizar(dt)` (o passo de andar) |
+| `AcoesDaTela` (`js/interface/`) | Liga os botões `data-acao` e o formulário do apelido |
+| `PainelResultados` (`js/interface/`) | Diagnóstico, ranking, fim e desempenho |
+| `Recursos` (`js/grafico/`) | `lerCores()` lê as cores de `css/tokens.css` com `getComputedStyle` (o canvas usa a mesma fonte de verdade do CSS); `carregarImagens`; `novoAvatar()`, cujo sprite busca a imagem por um *getter* e funciona mesmo se ela carregar depois |
+| `AjusteDeCanvas` (`js/grafico/`) | `ajustar()` dá aos dois canvas o tamanho real da moldura × `devicePixelRatio` (texto nítido, 18 px de verdade); `observar()` repete isso quando a tela muda |
+
+No próprio `Jogo` ficam `trocarEstado`, `criarJogador`, `selecionarJogador`, `pausar`,
+`continuar`, `aoComando`, o `loop` e `desenharPartida`, além de `comecarFase`,
+`medirMensagem` e `sairDaPartida`, que delegam ao `ControlePartida`. Quando a aba fica
+escondida, o jogo pausa sozinho.
 
 ## 10. Como testar
 
 ```bash
-node --test testes/                    # 22 testes das regras, sem navegador
-node testes/navegador.js /tmp/capturas # 46 verificações num Chromium, com capturas de tela
+node --test testes/                    # 26 testes das regras, sem navegador
+node testes/navegador.js /tmp/capturas # 49 verificações num Chromium, com capturas de tela
 python3 ferramentas/validar_conteudo.py
 ```
 
@@ -300,8 +328,8 @@ python3 ferramentas/validar_conteudo.py
 
 `navegador.js` abre o `index.html` por `file://` num Chromium sem janela e o controla pelo
 protocolo DevTools, com o `WebSocket` nativo do Node, sem dependência npm. Ele joga as telas
-(apelido, instruções, partida, cartão, pausa, vitória, derrota, ranking, celular de 375 e 320
-px, apagar dados), conta os erros do console e as requisições de rede, que precisam ser zero,
+(apelido, tutorial, partida, cartão, pausa, troca de jogador na pausa, vitória, derrota,
+ranking, celular de 375 e 320 px, apagar os dados de um jogador), conta os erros do console e as requisições de rede, que precisam ser zero,
 e grava capturas de tela. Ele procura o Chromium do Playwright em `~/.cache/ms-playwright`;
 outro navegador pode ser indicado na variável `CHROME`. Para colocar um golpe exatamente em
 cima do avatar, o teste usa `VD.jogoAtual`, exposto pelo `main.js` para depuração.

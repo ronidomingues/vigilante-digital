@@ -9,12 +9,7 @@ var VD = VD || {};
     const jogo = new VD.Jogo(document);
     VD.jogoAtual = jogo;          /* acesso pelo console do navegador, para depuracao */
     jogo.iniciar();
-
-    function primeiroGesto() {
-      jogo.audio.inicializar();
-      ["pointerdown", "keydown"].forEach(function (t) { window.removeEventListener(t, primeiroGesto, true); });
-    }
-    ["pointerdown", "keydown"].forEach(function (t) { window.addEventListener(t, primeiroGesto, true); });
+    jogo.entrada.aoPrimeiroGesto(window, function () { jogo.audio.inicializar(); });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", comecar);

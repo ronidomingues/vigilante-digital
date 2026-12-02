@@ -37,6 +37,18 @@ VD.InputManager = class InputManager {
     this.ouvintes.push(fn);
   }
 
+  /* RF-51: o navegador so libera o audio depois de um gesto do jogador. Como
+     so o InputManager ouve teclado e toque (RNF-33, AR-01), e ele quem avisa
+     do primeiro gesto; o aviso acontece uma vez e os ouvintes saem. */
+  aoPrimeiroGesto(alvo, fn) {
+    const tipos = ["pointerdown", "keydown"];
+    function uma() {
+      tipos.forEach(function (t) { alvo.removeEventListener(t, uma, true); });
+      fn();
+    }
+    tipos.forEach(function (t) { alvo.addEventListener(t, uma, true); });
+  }
+
   estaPressionado(comando) {
     return this.comandos.get(comando) === true;
   }

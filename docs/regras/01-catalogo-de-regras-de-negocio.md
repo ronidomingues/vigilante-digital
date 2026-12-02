@@ -233,7 +233,7 @@
 | Campo | Valor |
 |---|---|
 | **Tipo** | Restrição |
-| **Enunciado** | Nenhum texto exibido ao jogador pode conter termo técnico sem tradução cotidiana. **Proibidos:** *phishing, malware, URL, link (isolado), download, spam, hacker, criptografia* |
+| **Enunciado** | Nenhum texto exibido ao jogador pode conter termo técnico sem tradução cotidiana. **Proibidos:** *phishing, malware, URL, link (isolado), download, spam, hacker, criptografia*. "Link" é aceito quando vem qualificado em linguagem cotidiana, como no nome do sinal S4, **"Link estranho ou encurtado"**: a palavra é familiar ao público, e o sinal ensina justamente a desconfiar dela |
 | **Justificativa** | Persona Marlene: *"não sei o que é phishing"*. Jargão exclui exatamente quem o produto quer incluir |
 | **Origem** | RNF-08 |
 | **Verificação** | Busca automatizada pelos termos proibidos em todo o texto de interface |
@@ -291,7 +291,7 @@
 | Campo | Valor |
 |---|---|
 | **Tipo** | Inferência |
-| **Enunciado** | Se o armazenamento local estiver indisponível, o jogo continua funcionando sem ranking, avisando o jogador **uma única vez** |
+| **Enunciado** | Se o armazenamento local estiver indisponível, o jogo continua funcionando, com perfis, ranking e desempenho guardados **só na memória até fechar a página**, e mostra um aviso fixo na tela inicial enquanto isso durar |
 | **Justificativa** | R-17 · Janela anônima e navegadores com armazenamento bloqueado são cenários reais |
 | **Origem** | RF-44 · RNF-36 |
 
