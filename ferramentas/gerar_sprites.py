@@ -187,7 +187,7 @@ def avatar(direcao, frame):
     # ---- tronco
     ty = topo + 11
     c.rect(11, ty, 20, ty + 8, "destaque")
-    c.rect(12, ty, 19, ty + 1, "camisa_luz")             # luz no ombro
+    # sem luz no ombro: o Guia de Estilo limita cada sprite a 8 cores
 
     # emblema do escudo no peito (so de frente)
     if direcao == "baixo":
@@ -400,7 +400,7 @@ def verificar_contraste():
             falhas.append(nome)
         print("    %-14s %-8s %5.2f:1  %s" % (nome, P[nome], r, "OK" if ok else "FALHA"))
     # o contorno escuro garante a silhueta dos tons claros de arte
-    for nome in ("pele", "cabelo_luz", "camisa_luz"):
+    for nome in ("pele", "cabelo_luz"):
         r = contraste(P[nome], P["fundo"])
         print("    %-14s %-8s %5.2f:1  (silhueta pelo contorno #1A1A1A, 15.8:1)"
               % (nome, P[nome], r))

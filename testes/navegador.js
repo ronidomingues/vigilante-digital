@@ -365,7 +365,12 @@ async function main() {
   await capturar("15-celular-cartao");
   await clicar("#cartao-entendi");
   verificar("RF-27 cartao fecha por toque no botao", (await estado()) === "JOGANDO");
-  await js("VD.jogoAtual.sairDaPartida(); true");
+  await clicar("#tela-jogo [data-acao='pausar']");
+  await clicar("#pausa [data-acao='trocar-na-pausa']");
+  verificar("RF-04 troca de jogador pelo menu de pausa (partida conta como abandonada)",
+    (await estado()) === "MENU" && (await js("VD.jogoAtual.partidaAtual === null")));
+  await carregarPagina();
+  verificar("RF-04 o perfil ativo continua o mesmo ate escolher outro", (await estado()) === "SELECAO_PERFIL");
 
   /* ============================== 12. tela minima (320 px) */
   await tela(320, 640, true);
@@ -379,16 +384,23 @@ async function main() {
 
   /* ============================== 13. apagar meus dados */
   await tela(1280, 860, false);
-  await clicar("#tela-perfil [data-acao='apagar']");
+  await js("Array.prototype.find.call(document.querySelectorAll('#lista-perfis button'), function(b){return b.textContent==='Marlene'}).click(); true");
+  await esperar(150);
+  const idMarlene = await js("VD.jogoAtual.jogador.id");
+  await clicar("#tela-fases [data-acao='apagar']");
   verificar("RF-46 pede confirmacao antes de apagar", await visivel("confirmar-apagar"));
   await capturar("17-apagar-confirmacao");
   await clicar("[data-acao='confirmar-apagar']");
-  verificar("RF-46 / RNF-29 apagar remove tudo (em 2 cliques)",
-    await js("Object.keys(localStorage).filter(function(k){return k.indexOf('vd_')===0}).join(',') === 'vd_esquema'") &&
-    await js("document.querySelectorAll('#lista-perfis button').length === 0"));
+  verificar("RF-46 / RN-23 / RNF-29 apagar remove os dados deste jogador (em 2 cliques)",
+    await js("(function(){var id=" + JSON.stringify(idMarlene) + ";function l(k){return JSON.parse(localStorage.getItem(k)||'[]')}" +
+      "return !l('vd_jogadores').some(function(j){return j.id===id}) && !l('vd_partidas').some(function(p){return p.idJogador===id})" +
+      " && !l('vd_desempenho').some(function(d){return d.idJogador===id})})()"));
+  verificar("RN-23 os outros jogadores continuam",
+    await js("document.querySelectorAll('#lista-perfis button').length === 2"),
+    await js("document.querySelectorAll('#lista-perfis button').length"));
 
   /* ============================== resumo */
-  verificar("RNF-35 zero erros no console", errosConsole.length === 0, errosConsole);
+  verificar("RNF-38 zero erros no console", errosConsole.length === 0, errosConsole);
   verificar("RF-48 / RNF-23 nenhuma requisicao pela rede", requisicoesExternas.length === 0, requisicoesExternas);
 
   await cdp.enviar("Browser.close").catch(function () {});

@@ -11,10 +11,10 @@
      vd_desempenho    [DesempenhoPorSinal]
      vd_perfil_ativo  id do jogador
 
-   Degradacao graciosa (RN-24, RF-44, RNF-34): em janela anonima restrita,
-   com cota cheia ou com o armazenamento bloqueado, o jogo continua; os
-   dados ficam so na memoria ate fechar a aba, e a tela avisa.
-   JSON corrompido (RNF-36) vira colecao vazia, sem derrubar o jogo.
+   Degradacao graciosa (RN-24, RF-44, RNF-36): sem armazenamento, o jogo
+   continua com os dados na memoria ate fechar a aba, e a tela avisa.
+   JSON corrompido (RNF-39) vira colecao vazia, sem derrubar o jogo.
+   vd_esquema de outra versao: os dados sao reiniciados (Dicionario 2.2).
    ========================================================================== */
 var VD = VD || {};
 
@@ -26,16 +26,15 @@ VD.Repositorio = class Repositorio {
     this.memoria = {};                     /* reserva quando nao ha armazenamento */
     this.armazenamento = armazenamento === undefined ? this.detectar() : armazenamento;
     this.disponivel = this.estaDisponivel();
-    if (this.disponivel && this.ler(this.CHAVE_ESQUEMA, null) === null) {
-      this.gravar(this.CHAVE_ESQUEMA, this.VERSAO);
-    }
+    const versao = this.disponivel ? this.ler(this.CHAVE_ESQUEMA, null) : this.VERSAO;
+    if (versao === null) this.gravar(this.CHAVE_ESQUEMA, this.VERSAO);
+    else if (versao !== this.VERSAO) this.apagarTudo();      /* esquema antigo: reinicia */
   }
 
   detectar() {
     try { return window.localStorage; } catch (e) { return null; }
   }
 
-  /* Testa de verdade: em alguns navegadores o objeto existe mas setItem falha. */
   estaDisponivel() {
     if (!this.armazenamento) return false;
     try {
@@ -55,7 +54,7 @@ VD.Repositorio = class Repositorio {
       bruto = this.memoria[chave];
     }
     if (bruto === null || bruto === undefined) return padrao;
-    try { return JSON.parse(bruto); } catch (e) { return padrao; }   /* RNF-36 */
+    try { return JSON.parse(bruto); } catch (e) { return padrao; }   /* RNF-39 */
   }
 
   gravar(chave, valor) {
@@ -100,8 +99,10 @@ VD.Repositorio = class Repositorio {
   }
 
   /* ------------------------------------------------------------ partidas */
+  /* FK (Dicionario 3): partida de jogador inexistente nao e gravada. */
   salvarPartida(partida) {
     const registro = partida.paraRegistro();
+    if (!this.obterJogador(registro.idJogador)) return null;
     const todas = this.lista("vd_partidas");
     todas.push(registro);
     this.gravar("vd_partidas", this.aplicarRetencao(todas, registro.idJogador));
@@ -109,8 +110,7 @@ VD.Repositorio = class Repositorio {
     return registro;
   }
 
-  /* RN-20 / RF-39: guarda as 50 mais recentes DESTE jogador; as dos outros
-     jogadores ficam intactas. */
+  /* RN-20 / RF-39: as 50 mais recentes DESTE jogador; as dos outros ficam. */
   aplicarRetencao(todas, idJogador) {
     const doJogador = todas.filter(function (p) { return p.idJogador === idJogador; })
       .sort(function (a, b) { return a.dataHora < b.dataHora ? 1 : a.dataHora > b.dataHora ? -1 : 0; });
@@ -176,7 +176,17 @@ VD.Repositorio = class Repositorio {
   }
 
   /* ------------------------------------------------------------ eliminacao */
-  /* RF-46 / RN-23: apaga TUDO o que o jogo gravou neste navegador. */
+  /* RF-46 / RN-23: o jogador apaga os SEUS dados (perfil, partidas e
+     desempenho), em cascata, como o ON DELETE CASCADE do DDL. */
+  apagarJogador(id) {
+    const outro = function (d) { return d && d.idJogador !== id; };
+    this.gravar("vd_jogadores", this.lista("vd_jogadores").filter(function (d) { return d && d.id !== id; }));
+    this.gravar("vd_partidas", this.lista("vd_partidas").filter(outro));
+    this.gravar("vd_desempenho", this.lista("vd_desempenho").filter(outro));
+    if (this.ler("vd_perfil_ativo", null) === id) this.gravar("vd_perfil_ativo", null);
+  }
+
+  /* Apaga tudo o que o jogo gravou neste navegador (esquema de outra versao). */
   apagarTudo() {
     const self = this;
     this.CHAVES.forEach(function (chave) {

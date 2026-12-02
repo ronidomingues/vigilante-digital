@@ -183,7 +183,8 @@ print("    RF-30/RE-12: nenhuma das %d marcas reais vigiadas aparece" % len(MARC
 
 # RNF-08: sem jargao tecnico
 JARGAO = ["phishing", "malware", "ransomware", "spoofing", "hacker", "vishing",
-          "smishing", "link malicioso", "criptografia", "autenticacao"]
+          "smishing", "link malicioso", "criptografia", "autenticacao",
+          "url", "download", "spam"]   # RN-18 (catalogo de regras)
 for m in msgs:
     alvo = normal(m["texto"])
     for j in JARGAO:

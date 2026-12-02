@@ -109,7 +109,7 @@ VD.Mensagem = class Mensagem {
 
     ctx.fillStyle = "#FFFFFF";
     ctx.beginPath();
-    VD.Mensagem.retanguloArredondado(ctx, x, y, L.largura, L.altura, 8);
+    VD.Mensagem.retanguloArredondado(ctx, x, y, L.largura, L.altura, golpe ? 0 : 8);   /* Guia: golpe com canto reto */
     ctx.fill();
 
     ctx.lineWidth = golpe ? 4 : 3;

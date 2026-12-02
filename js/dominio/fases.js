@@ -24,9 +24,9 @@ VD.fases = [
   {
     "numero": 1,
     "nome": "Mensagens",
-    "ambiente": "Aplicativo de mensagens do celular",
+    "ambiente": "SMS e aplicativos de mensagem",
     "duracao_segundos": 90,
-    "intervalo_geracao_ms": 2400,
+    "intervalo_geracao_ms": 2200,
     "proporcao_golpes": 0.40,
     "prioridade": "MUST",
     "sinais_predominantes": ["S1", "S5"]
@@ -34,10 +34,10 @@ VD.fases = [
   {
     "numero": 2,
     "nome": "Redes Sociais",
-    "ambiente": "Mural de uma rede social",
+    "ambiente": "Feed de rede social",
     "duracao_segundos": 90,
-    "intervalo_geracao_ms": 2000,
-    "proporcao_golpes": 0.45,
+    "intervalo_geracao_ms": 1900,
+    "proporcao_golpes": 0.50,
     "prioridade": "SHOULD",
     "sinais_predominantes": ["S3", "S4"]
   },
@@ -46,8 +46,8 @@ VD.fases = [
     "nome": "E-mail e Banco",
     "ambiente": "Caixa de entrada de e-mail",
     "duracao_segundos": 90,
-    "intervalo_geracao_ms": 1800,
-    "proporcao_golpes": 0.50,
+    "intervalo_geracao_ms": 1600,
+    "proporcao_golpes": 0.60,
     "prioridade": "SHOULD",
     "sinais_predominantes": ["S2", "S4", "S5"]
   }
