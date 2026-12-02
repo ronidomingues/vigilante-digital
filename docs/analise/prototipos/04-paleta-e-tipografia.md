@@ -8,8 +8,8 @@
 | **Autor** | 🎩 `[AS]` |
 | **Pacote EAP** | 1.3.4.2 |
 | **Natureza** | ⚙️ **DOCUMENTO GERADO** — não edite à mão |
-| **Fonte** | `design/tokens.json` |
-| **Gerador** | `ferramentas/gerar_tokens.py` |
+| **Fonte** | `vigilante-digital/design/tokens.json` |
+| **Gerador** | `vigilante-digital/ferramentas/gerar_tokens.py` |
 
 ---
 

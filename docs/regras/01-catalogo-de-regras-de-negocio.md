@@ -66,7 +66,7 @@
 | **Formalização** | `2 ≤ length(trim(apelido)) ≤ 20` |
 | **Justificativa** | Mínimo 2: um caractere não identifica. Máximo 20: precisa caber no ranking com fonte ≥18px (RNF-03) sem quebrar linha |
 | **Origem** | RF-01, RF-05 · Persona Marlene |
-| **Onde vive** | `regrasDeNegocio.js` · constraint `ck_jogador_apelido_tam` |
+| **Onde vive** | `Jogador.validarApelido` (`js/modelo/Jogador.js`) · constraint `ck_jogador_apelido_tam` |
 | **Se violada** | Exibir *"O apelido precisa ter entre 2 e 20 letras"* |
 
 #### `RN-02` — Unicidade do apelido
@@ -77,7 +77,7 @@
 | **Formalização** | `UNIQUE(apelido)` |
 | **Justificativa** | DEC-16 prevê múltiplos perfis; sem unicidade, o jogador não distingue o próprio perfil |
 | **Origem** | RF-05 · DEC-16 |
-| **Onde vive** | `repositorio.js` · constraint `uk_jogador_apelido` |
+| **Onde vive** | `Jogador.validarApelido` (unicidade sem distinguir maiúsculas) · constraint `uk_jogador_apelido` |
 | **Se violada** | *"Este apelido já está sendo usado. Escolha outro."* |
 
 #### `RN-03` — Exibição automática do tutorial
@@ -161,7 +161,7 @@
 | **Enunciado** | Colidir com uma mensagem do tipo GOLPE subtrai **exatamente 1 vida**. Não há perda de pontos |
 | **Justificativa** | DEC-13 — punição única e proporcional. Perder vida **e** pontos seria dupla punição, rejeitada na Entrevista E02 |
 | **Origem** | RF-22 · DEC-13 |
-| **Onde vive** | `partida.js` · constraint `ck_partida_erros` (≤ 3) |
+| **Onde vive** | `js/modelo/Partida.js` · constraint `ck_partida_erros` (≤ 3) |
 
 #### `RN-11` — Vidas iniciais
 | Campo | Valor |
@@ -351,19 +351,19 @@
 
 | Regra | Código | Banco (constraint) | Teste | ⚠️ Lugares |
 |---|---|---|---|---|
-| RN-01 | `regrasDeNegocio.js` | `ck_jogador_apelido_tam` | CT-01 | **2** |
-| RN-02 | `repositorio.js` | `uk_jogador_apelido` | CT-02 | **2** |
-| RN-06 | `bancoDeMensagens.js` | `ck_mensagem_sinal` | CT-18 | **2** |
-| RN-09 | `partida.js` | — | CT-12 | 1 |
-| RN-10, RN-11 | `partida.js` | `ck_partida_erros` | CT-13 | **2** |
-| RN-12 | `fases.js` (dado) | `ck_fase_duracao` | CT-19 | **2** |
-| RN-13, RN-14 | `partida.js` | `ck_partida_coerencia` | CT-20 | **2** |
-| RN-15 | `fases.js` (dado) | `ck_fase_intervalo` | CT-33 | **2** |
-| RN-16 | `cartaoEducativo.js` | — | CT-15 | 1 |
+| RN-01 | `js/modelo/Jogador.js` | `ck_jogador_apelido_tam` | CT-01 | **2** |
+| RN-02 | `js/modelo/Jogador.js` | `uk_jogador_apelido` | CT-02 | **2** |
+| RN-06 | `js/dominio/bancoDeMensagens.js` | `ck_mensagem_sinal` | CT-18 | **2** |
+| RN-09 | `js/modelo/Partida.js` | — | CT-12 | 1 |
+| RN-10, RN-11 | `js/modelo/Partida.js` | `ck_partida_erros` | CT-13 | **2** |
+| RN-12 | `js/dominio/fases.js` (dado) | `ck_fase_duracao` | CT-19 | **2** |
+| RN-13, RN-14 | `js/modelo/Partida.js` | `ck_partida_coerencia` | CT-20 | **2** |
+| RN-15 | `js/dominio/fases.js` (dado) | `ck_fase_intervalo` | CT-33 | **2** |
+| RN-16 | `js/interface/CartaoEducativo.js` | — | CT-15 | 1 |
 | RN-17, RN-18, RN-19 | revisão de texto | — | CT-16, CT-34 | 1 |
-| RN-20 | `repositorio.js` | — | CT-24 | 1 |
-| RN-21 | `repositorio.js` | índice `idx_partida_ranking` | CT-25 | 1 |
-| RN-23 | `repositorio.js` | `ON DELETE CASCADE` | CT-28 | **2** |
+| RN-20 | `js/servicos/Repositorio.js` | — | CT-24 | 1 |
+| RN-21 | `js/servicos/Repositorio.js` | índice `idx_partida_ranking` | CT-25 | 1 |
+| RN-23 | `js/servicos/Repositorio.js` | `ON DELETE CASCADE` | CT-28 | **2** |
 
 > ⚠️ **Nove regras vivem em dois lugares** (código **e** banco). Isso é **duplicação deliberada**,
 > chamada **defesa em profundidade**: o código valida para dar mensagem amigável ao usuário; o

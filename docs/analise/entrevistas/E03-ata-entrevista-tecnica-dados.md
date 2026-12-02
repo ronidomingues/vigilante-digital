@@ -269,7 +269,7 @@ Revisando o escopo `SHOULD` da Declaração de Escopo à luz das novas decisões
 | ID | Pendência | Status |
 |---|---|---|
 | PEN-09 | Definir o limite exato de retenção e testar o consumo de `localStorage` | ⏳ Pacote 1.4.4.1 |
-| PEN-10 | Redigir o texto do aviso de privacidade em linguagem para 50+ | ⏳ Pacote 1.3.4.1 |
+| PEN-10 | Redigir o texto do aviso de privacidade em linguagem para 50+ | ✅ Resolvida: "Seus dados ficam só neste aparelho. Nada é enviado pela internet." (`index.html`) |
 
 ---
 

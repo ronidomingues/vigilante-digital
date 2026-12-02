@@ -32,15 +32,17 @@
 
 ## ⚠️ 1. CHECKLIST DE CONFORMIDADE (fazer ANTES de escrever)
 
-| # | Item | Origem | ☐ |
+| # | Item | Origem | Feito (02/12/2026) |
 |---|---|---|---|
-| 1 | Baixar o **modelo oficial** do aluno na plataforma | §1.1 da proposta | ☐ |
-| 2 | Preencher **no modelo**, não em documento próprio | RE-08 | ☐ |
-| 3 | Título do arquivo **exatamente**: `Relatório do aluno - Ronivaldo Domingues de Andrade` | §1.1 | ☐ |
-| 4 | Descrição **detalhada** das atividades | §1.1 | ☐ |
-| 5 | **Evidências: fotos e vídeos** | §1.1 | ☐ |
-| 6 | Anexar na plataforma | §1.1 | ☐ |
-| 7 | 🔴 **CLICAR EM "SALVAR ALTERAÇÕES"** | §1.1 | ☐ |
+| 1 | Baixar o **modelo oficial** do aluno na plataforma | §1.1 da proposta | ☑ |
+| 2 | Preencher **no modelo**, não em documento próprio | RE-08 | ☑ |
+| 3 | Título do arquivo **exatamente**: `Relatório do aluno - Ronivaldo Domingues de Andrade` | §1.1 | ☑ |
+| 4 | Descrição **detalhada** das atividades | §1.1 | ☑ |
+| 5 | **Evidências: fotos e vídeos** | §1.1 | ☑ |
+| 6 | Anexar na plataforma | §1.1 | ☑ |
+| 7 | 🔴 **CLICAR EM "SALVAR ALTERAÇÕES"** | §1.1 | ☑ |
+
+O relatório entregue está em [`docs/relatorio/`](../relatorio/), em `.docx` e `.pdf`.
 
 > ⚠️ **O item 7 parece trivial e não é.** A proposta institucional **destaca explicitamente**
 > essa instrução. Quando um cliente destaca uma instrução operacional simples, ele está te

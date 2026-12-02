@@ -234,10 +234,10 @@ domínio fixos**, embutidos no código como arquivos JS (`fases.js`, `sinaisDeAl
 
 | Garantia do SGBD | Perdida? | Compensação implementada |
 |---|---|---|
-| **PK única** | ✅ Perdida | O `Repositorio` verifica duplicidade antes de gravar |
-| **FK válida** (`REFERENCES`) | ✅ Perdida | O `Repositorio` valida a existência do jogador antes de gravar partida |
-| **`ON DELETE CASCADE`** | ✅ Perdida | `apagarJogador()` remove manualmente partidas e desempenho |
-| **`CHECK` (domínios)** | ✅ Perdida | Validação em `regrasDeNegocio.js` antes de persistir |
+| **PK única** | ✅ Perdida | `Jogo.criarJogador` consulta `Jogador.validarApelido` (`js/modelo/Jogador.js`) com os apelidos existentes antes de chamar `Repositorio.salvarJogador` |
+| **FK válida** (`REFERENCES`) | ✅ Perdida | *Não implementado:* `Repositorio.salvarPartida` não confere o jogador; `obterRanking` ignora partidas órfãs (ver o relatório de conformidade) |
+| **`ON DELETE CASCADE`** | ✅ Perdida | `Repositorio.apagarTudo()` remove todas as chaves `vd_*` e regrava `vd_esquema` (não há eliminação por perfil; ver o relatório de conformidade) |
+| **`CHECK` (domínios)** | ✅ Perdida | Validação em `Jogador.validarApelido` (`js/modelo/Jogador.js`) e em `Partida.paraRegistro` (`js/modelo/Partida.js`) antes de persistir |
 | **Transação (atomicidade)** | ✅ Perdida | Gravar tudo numa única operação por chave; aceitar o risco residual |
 | **Tipo forte** | ✅ Perdida | JSON preserva tipos primitivos; validação explícita ao ler |
 | **Capacidade** | ⚠️ ~5 MB | **RN-20** — retenção de 50 partidas por jogador |
@@ -306,7 +306,7 @@ A chave `vd_esquema` guarda a versão do formato. Ao carregar:
         ↓
    Dicionário de Dados — 31 campos + mapeamento para localStorage
         ↓
-   Implementação — js/persistencia/repositorio.js (pacote EAP 1.4.4.1)
+   Implementação — js/servicos/Repositorio.js (pacote EAP 1.4.4.1)
 ```
 
 ---

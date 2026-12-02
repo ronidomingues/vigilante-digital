@@ -132,7 +132,7 @@ flowchart TB
 | **AR-02** | Somente o `Repositorio` acessa o `localStorage` | RNF-27 | `grep -rn "localStorage" js/` deve retornar apenas `repositorio.js` |
 | **AR-03** | O núcleo do jogo **não** conhece a camada de apresentação | RNF-32 | `partida.js` não referencia `document.getElementById` |
 | **AR-04** | O conteúdo educativo fica em arquivo de dados, **fora** do código | **RNF-31** | `bancoDeMensagens.js` contém apenas dados |
-| **AR-05** | Nenhum componente faz requisição de rede | RF-48, RNF-23, RNF-26 | `grep -rn "fetch\|XMLHttpRequest\|WebSocket" js/` retorna vazio |
+| **AR-05** | Nenhum componente faz requisição de rede | RF-48, RNF-23, RNF-26 | `grep -rn "fetch\|XMLHttpRequest\|WebSocket" js/` não encontra uso em código executável (hoje acusa só um comentário em `GerenciadorAudio.js`) |
 | **AR-06** | Nenhum arquivo usa módulo ES (`import`/`export`). Todo script é clássico, sobre o namespace global `VD` | **RNF-22** | `grep -rnE "^\s*(import\|export)\s" js/` retorna vazio |
 
 > 🔥 **Note que TODAS as 6 regras têm um comando `grep` de verificação.**
@@ -291,6 +291,9 @@ flowchart TB
 
 ## 3. ESTRUTURA DE PASTAS DERIVADA DO DIAGRAMA
 
+> ⚠️ **Esta é a estrutura planejada.** A estrutura implementada, com os nomes reais dos arquivos,
+> está na §5. As camadas foram mantidas; os nomes e o agrupamento mudaram.
+
 ```
 vigilante-digital/
 ├── index.html                       ← Camada de Apresentação
@@ -360,5 +363,45 @@ vigilante-digital/
 | `css/acessibilidade.css` | — | RNF-01 a 07, 11, 12 | 1.4.5.2 |
 | `css/responsivo.css` | — | RNF-21, 24 | 1.4.5.1 |
 
+## 5. ESTRUTURA IMPLEMENTADA (02/12/2026)
+
+O jogo seguiu as camadas do diagrama, com outros nomes de pasta e um arquivo por classe
+(RNF-32). Esta é a árvore real, e o que cada componente planejado virou.
+
+```
+vigilante-digital/
+├── index.html                       ← todas as telas (HTML) e a ordem de carga dos scripts
+├── css/
+│   ├── tokens.css                   ← GERADO de design/tokens.json: cores, fontes, alvos, foco
+│   └── jogo.css                     ← layout e responsividade (320px → 1920px)
+├── js/
+│   ├── main.js                      ← ponto de entrada; desbloqueia o áudio no 1º gesto
+│   ├── Jogo.js                      ← loop + máquina de estados
+│   ├── nucleo/                      ← constantes.js, Vetor2D.js, Retangulo.js, DetectorColisao.js
+│   ├── modelo/                      ← Jogador.js, SinalDeAlerta.js, Mensagem.js, Fase.js,
+│   │                                   DesempenhoPorSinal.js, Partida.js
+│   ├── grafico/                     ← Sprite.js, Avatar.js, Cenario.js
+│   ├── entrada/                     ← InputManager.js (AR-01), TecladoInput.js, ToqueInput.js
+│   ├── servicos/                    ← Repositorio.js (AR-02), GerenciadorAudio.js
+│   ├── interface/                   ← Interface.js (telas e HUD), CartaoEducativo.js
+│   └── dominio/                     ← sinaisDeAlerta.js, fases.js, bancoDeMensagens.js (AR-04)
+├── assets/                          ← sprites/, audio/, fontes/, marca/
+└── docs/
+```
+
+| Componente planejado | Implementado em |
+|---|---|
+| `estilo.css`, `acessibilidade.css`, `responsivo.css` | `css/tokens.css` (gerado) e `css/jogo.css` |
+| `telas.js`, `hud.js` | `js/interface/Interface.js` |
+| `cartaoEducativo.js` | `js/interface/CartaoEducativo.js` (HTML, pertence ao `Jogo`) |
+| `regrasDeNegocio.js` | Dentro das classes: `Jogador.validarApelido`, `Partida`, `Repositorio.aplicarRetencao` |
+| `repositorio.js`, `modelos.js` | `js/servicos/Repositorio.js` e um arquivo por modelo em `js/modelo/` |
+| `gerenciadorAudio.js` | `js/servicos/GerenciadorAudio.js` (usado só pelo `Jogo`) |
+| `jogo.js`, `partida.js`, `avatar.js`… | `js/Jogo.js`, `js/modelo/Partida.js`, `js/grafico/Avatar.js`… |
+
+As divergências entre o planejado e o implementado (por exemplo, `js/main.js` também ouvir
+teclado e toque, fora do `InputManager`) estão no
+[relatório de conformidade](../encerramento/04-conformidade-do-jogo.md).
+
 ---
-*Componentes e Implantação · v1.0 · Pacote EAP 1.3.1.6*
+*Componentes e Implantação · v1.1 · Pacote EAP 1.3.1.6*

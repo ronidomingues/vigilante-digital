@@ -179,8 +179,8 @@ Fase 1 for `MUST`, o mesmo atraso significa **entregar 1 fase completa e funcion
 | ID | Pendência | Status |
 |---|---|---|
 | PEN-04 | Nome do produto | ✅ **RESOLVIDA** (DEC-11) |
-| PEN-07 | Definir as ~21 mensagens de conteúdo (7 por fase) | ⏳ Pacote 1.4.3.1 |
-| PEN-08 | Definir a paleta de cores com contraste validado | ⏳ Pacote 1.3.4.2 |
+| PEN-07 | Definir as ~21 mensagens de conteúdo (7 por fase) | ✅ Resolvida: 24 mensagens, 8 por fase (`js/dominio/bancoDeMensagens.js`) |
+| PEN-08 | Definir a paleta de cores com contraste validado | ✅ Resolvida: `design/tokens.json`, contraste calculado por `ferramentas/gerar_tokens.py` |
 
 ---
 

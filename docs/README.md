@@ -19,6 +19,7 @@
 | **Equipe** | 3 integrantes — Ronivaldo D. de Andrade, Igor e Dantas *(nomes completos e divisão de papéis: PEN-11 e PEN-13, SM-005)* |
 | **ODS** | 4 · 8 · 9 · 11 |
 | **Acessibilidade** | WCAG 2.1 nível AA (requisito `MUST`, não opcional) |
+| **Jogo** | Implementado: [`index.html`](../index.html), testes em [`testes/`](../testes/), documentação em [`jogo/`](jogo/) · conformidade com estes documentos: [relatório](encerramento/04-conformidade-do-jogo.md) |
 
 ---
 
@@ -32,19 +33,23 @@
 | Ver **gestão de projeto na prática** | [`TAP`](gestao/03-termo-de-abertura-do-projeto-TAP.md) → [`EAP`](gestao/05-EAP-estrutura-analitica-do-projeto.md) → [`Cronograma`](gestao/07-cronograma.md) |
 | Ver **análise de sistemas na prática** | [`Entrevistas`](analise/entrevistas/) → [`Requisitos`](analise/requisitos/) → [`UML`](uml/) |
 | Estudar **modelagem de dados** | [`dados/`](dados/) — 3 níveis, normalização passo a passo |
+| Saber **se o jogo cumpre o que foi especificado** | [`Relatório de conformidade`](encerramento/04-conformidade-do-jogo.md) |
 | Ver **o que o processo evitou** | [`Lições Aprendidas`](encerramento/02-licoes-aprendidas.md) |
 
 ---
 
 ## 📚 ÍNDICE COMPLETO
 
-### 📄 00 — Documento de origem
+Cada documento existe em Markdown (a fonte, editável) e em PDF, com o mesmo nome, na mesma
+pasta. Os PDFs são gerados por [`latex/md2tex.py`](latex/) no estilo do jogo; o deste
+índice é o [`indice.pdf`](indice.pdf).
+
+### 📄 Documento de origem
 | Documento | Papel |
 |---|---|
-| `proposta_de_projeto.docx` | Artefato original do cliente (intocado, evidência) |
-| `TRANSCRICAO` | Transcrição versionável + **10 achados** de leitura crítica |
+| Proposta de projeto (`.docx`) e a sua transcrição | Artefato original do cliente, com **10 achados** de leitura crítica. **Não publicados**: contêm dados pessoais da turma. Os achados são citados no Business Case |
 
-### 📊 01 — Gerenciamento do Projeto (PMI / PMBOK)
+### 📊 Gerenciamento do Projeto (PMI / PMBOK) — [`gestao/`](gestao/)
 
 **Iniciação**
 | # | Documento | Área PMBOK |
@@ -70,7 +75,7 @@
 | 15 | [Engajamento das Partes](gestao/15-plano-de-engajamento-das-partes-interessadas.md) | Matriz C→D · lacunas de engajamento |
 | 16 | [Controle de Mudanças](gestao/16-controle-integrado-de-mudancas.md) | Fluxo · formulário · **log com 9 SMs processadas** · pendências da SM-005 (§4.4) |
 
-### 🔍 02 — Análise de Sistemas
+### 🔍 Análise de Sistemas — [`analise/`](analise/)
 | Documento | Destaque |
 |---|---|
 | [E01 — Roteiro estratégico](analise/entrevistas/E01-roteiro-entrevista-estrategica.md) | Roteiro escrito **antes** da entrevista |
@@ -88,17 +93,17 @@
 | [**Manual da Marca**](analise/prototipos/03-manual-da-marca.md) | Símbolo, versões, usos proibidos, voz e tom · ⭐ **achado do §6.1** |
 | [Paleta e Tipografia](analise/prototipos/04-paleta-e-tipografia.md) | ⚙️ **Gerado** de `design/tokens.json` — referência de tokens para os demais documentos |
 
-### 📐 03 — Diagramas UML
+### 📐 Diagramas UML — [`uml/`](uml/)
 | Documento | Conteúdo |
 |---|---|
 | [Casos de Uso](uml/01-diagrama-de-casos-de-uso.md) | 12 UC · fluxos principal, alternativo e de exceção |
 | [Diagrama de Classes](uml/02-diagrama-de-classes.md) | 14 classes · ⭐ **classe associativa** · 5 padrões de projeto |
 | [Diagramas de Sequência](uml/03-diagramas-de-sequencia.md) | 4 cenários críticos, com caminhos de exceção |
 | [Diagrama de Atividades](uml/04-diagrama-de-atividades.md) | Fluxo completo + raias |
-| [Máquina de Estados](uml/05-maquina-de-estados.md) | 13 estados · 31 transições · **verificação formal** |
-| [Componentes e Implantação](uml/06-componentes-e-implantacao.md) | **5 regras de arquitetura verificáveis por `grep`** |
+| [Máquina de Estados](uml/05-maquina-de-estados.md) | 13 estados · 31 transições · **verificação formal** (o jogo implementa 9; ver a conformidade) |
+| [Componentes e Implantação](uml/06-componentes-e-implantacao.md) | **5 regras de arquitetura verificáveis por `grep`** · estrutura implementada (§5) |
 
-### 🗄️ 04 — Modelagem de Dados
+### 🗄️ Modelagem de Dados — [`dados/`](dados/)
 | Documento | Conteúdo |
 |---|---|
 | [Modelo Conceitual](dados/01-modelo-conceitual.md) | MER Chen + DER · teste da entidade · chave natural × artificial |
@@ -106,32 +111,46 @@
 | [Modelo Físico e DDL](dados/03-modelo-fisico-e-DDL.md) | SQL comentado linha a linha · **3 regras descobertas** |
 | [Dicionário de Dados](dados/04-dicionario-de-dados.md) | 31 campos · mapeamento → `localStorage` · conformidade LGPD |
 
-### ⚖️ 05 — Regras de Negócio
+### ⚖️ Regras de Negócio — [`regras/`](regras/)
 | Documento | Conteúdo |
 |---|---|
 | [Catálogo](regras/01-catalogo-de-regras-de-negocio.md) | 24 regras · matriz "onde a regra vive" |
 | [Tabelas de Decisão](regras/02-tabelas-de-decisao.md) | 3 tabelas · completude 8/8 · **3 defeitos descobertos** |
 | [Fluxo BPMN](regras/03-fluxo-BPMN.md) | 4 pools · **o valor acontece fora do software** |
 
-### 🎓 06 — Aulas Didáticas
+### 🎓 Aulas Didáticas — [`aulas/`](aulas/)
 | Documento | Conteúdo |
 |---|---|
 | [**AULA 00**](aulas/AULA-00-como-um-projeto-real-funciona.md) | PM × PO × AS · ciclo de vida · 10 áreas · sequência completa |
 | [**AULA 99**](aulas/AULA-99-manual-do-futuro-PM-PO.md) | Manual de replicação · 15 regras práticas · os 6 erros evitados |
 
-### ▶️ 07 — Execução e Controle
+### ▶️ Execução e Controle — [`testes/`](testes/)
 | Documento | Conteúdo |
 |---|---|
 | [Plano de Testes](testes/01-plano-de-testes.md) | **47 casos de teste** · cobertura 100% · protocolo de teste com usuário |
 | [Guia de Execução](testes/02-guia-de-execucao-e-controle.md) | Ritual semanal · cálculo do SPI · **checklist da 1ª aula** |
 | [Status S00 (modelo)](testes/status/status-S00-MODELO.md) | Modelo preenchido de relatório semanal |
 
-### 🏁 08 — Encerramento
+### 🏁 Encerramento — [`encerramento/`](encerramento/)
 | Documento | Conteúdo |
 |---|---|
 | [Termo de Encerramento](encerramento/01-termo-de-encerramento.md) | Verificação por evidência · **aceite externo obrigatório** |
 | [**Lições Aprendidas**](encerramento/02-licoes-aprendidas.md) | 15 lições com causa-raiz e recomendação acionável |
 | [Relatório Final UNISUAM](encerramento/03-relatorio-final-UNISUAM.md) | Guia · tabela de conformidade · roteiro da apresentação |
+| [**Conformidade do Jogo**](encerramento/04-conformidade-do-jogo.md) | O jogo × cada RF, RNF, RN, classe, estado e caso de teste · divergências classificadas · **1 defeito** |
+
+### 📝 Relatório entregue — [`relatorio/`](relatorio/)
+| Documento | Conteúdo |
+|---|---|
+| Relatório do aluno ([PDF](relatorio/Relat%C3%B3rio%20do%20aluno%20-%20Ronivaldo%20Domingues%20de%20Andrade.pdf) e [DOCX](relatorio/Relat%C3%B3rio%20do%20aluno%20-%20Ronivaldo%20Domingues%20de%20Andrade.docx)) | Relatório final de extensão, no modelo oficial da UNISUAM, entregue em 02/12/2026 |
+
+### 🎮 O jogo — [`jogo/`](jogo/)
+| Documento | Conteúdo |
+|---|---|
+| [Documentação](jogo/README.md) | O que é, como funciona, conceitos e limites |
+| [Manual de uso](jogo/manual.md) ([PDF](jogo/manual.pdf)) | Como jogar, passo a passo |
+| [Explicação do código](jogo/codigo.md) | O código parte por parte |
+| [Vídeo de demonstração](jogo/demonstracao.mp4) | Uma partida completa da fase 1 |
 
 ---
 
@@ -209,6 +228,7 @@ Proposta UNISUAM (.docx)
 | | |
 |---|---|
 | Documentos | **53** (52 + este índice) |
+| Testes automatizados | 22 de regras + 46 verificações de ponta a ponta — todos passam |
 | Decisões formais registradas | 21 |
 | Solicitações de mudança processadas | 11 |
 | Requisitos (RF + RNF) | 92 — **zero órfãos** |
@@ -216,7 +236,7 @@ Proposta UNISUAM (.docx)
 | Diagramas UML | 6 tipos |
 | Tabelas no modelo de dados | 6 (3FN) · 24 constraints |
 | Regras de negócio | 24 |
-| Casos de teste | 47 — cobertura 100% |
+| Casos de teste | 47 planejados — 26 automatizados, 11 parciais, 10 manuais ou pendentes |
 | Riscos gerenciados | 20 |
 | Lições aprendidas | 15 |
 | **Defeitos encontrados no papel** | **8** |
@@ -234,4 +254,4 @@ Proposta UNISUAM (.docx)
 
 ---
 
-*Projeto GWM-2026.2 · Última atualização: 14/09/2026*
+*Projeto GWM-2026.2 · Última atualização: 02/12/2026*
