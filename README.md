@@ -10,7 +10,10 @@ arquivo local, sem rede, sem conta, sem CDN.
 
 ## Jogar
 
-Dê dois cliques no [`index.html`](index.html): o jogo abre no navegador, sem
+**Jogue online:** https://andradasdev.github.io/vg-digital/ (publicado automaticamente a
+partir da `main`; veja [`docs/publicacao/`](docs/publicacao/)).
+
+Ou dê dois cliques no [`index.html`](index.html): o jogo abre no navegador, sem
 internet e sem instalar nada. Ou publique a pasta inteira em qualquer servidor
 estático.
 
@@ -131,6 +134,7 @@ em PDF, gerado no estilo do jogo. O índice comentado está em
 | [`docs/encerramento/`](docs/encerramento/) | Termo de encerramento, lições aprendidas, guia do relatório final e conformidade do jogo |
 | [`docs/relatorio/`](docs/relatorio/) | O relatório final de extensão entregue (`.docx` e `.pdf`) |
 | [`docs/jogo/`](docs/jogo/) | Documentação, manual, explicação do código e vídeo do jogo |
+| [`docs/publicacao/`](docs/publicacao/) | Como o jogo é publicado no GitHub Pages (pelo repositório `andradasdev/vg-digital`) |
 
 Para gerar os PDFs de novo depois de editar um `.md`, rode
 `python3 docs/latex/md2tex.py` (detalhes em [`docs/latex/manual.md`](docs/latex/manual.md)).
