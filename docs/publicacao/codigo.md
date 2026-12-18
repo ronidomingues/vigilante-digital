@@ -20,7 +20,7 @@ pelo outro, na ordem; nenhum é descartado no meio.
 | Passo | Faz | Decisão |
 |---|---|---|
 | **Baixar o projeto** | `actions/checkout@v7` | — |
-| **Testar as regras do jogo antes de publicar** | `node --test testes/` | Regra quebrada não chega ao público. O teste de navegador não roda aqui: ele precisa de um Chromium com o protocolo DevTools e é coberto na validação antes do merge |
+| **Testar as regras do jogo antes de publicar** | `node --test testes/regras.test.js` | Regra quebrada não chega ao público. O teste de navegador não roda aqui: ele precisa de um Chromium com o protocolo DevTools e é coberto na validação antes do merge |
 | **Conferir o conteúdo educativo** | `ferramentas/validar_conteudo.py` | As restrições do DDL e o jargão proibido valem também na publicação |
 | **Montar a pasta só com o que o jogo precisa** | Copia a lista fechada de arquivos para `$RUNNER_TEMP/jogo` e confere se todo `src="js/..."` do `index.html` veio junto | Lista **fechada** (e não "tudo menos X"): arquivo novo fora da lista não vaza para o público por acidente. Script novo em `js/` vem sempre, porque a pasta inteira é copiada; o `grep` pega o caso de um script fora de `js/` |
 | **Preparar a chave de envio** | Grava a chave do secret em `~/.ssh/vg_digital` (permissão 600) e fixa a chave pública do `github.com` em `known_hosts` | Falha com mensagem clara se o secret estiver vazio. A chave do servidor é fixada (`StrictHostKeyChecking=yes`) para o envio não aceitar outro servidor |
@@ -45,6 +45,9 @@ publicado na página da execução.
 
 ## 3. Armadilhas
 
+- **`node --test testes/` falha no Node 24 do runner** (ele tenta carregar a pasta como módulo,
+  `MODULE_NOT_FOUND`), embora funcione no Node 26. O workflow passa o arquivo,
+  `testes/regras.test.js`.
 - **O contexto `runner` não existe no `env` do job.** Por isso o caminho da pasta é escrito
   como `$RUNNER_TEMP/jogo` dentro dos scripts, e não numa variável `env` do job.
 - **Push feito com o `GITHUB_TOKEN` não dispara outros workflows.** O envio usa a deploy key,
